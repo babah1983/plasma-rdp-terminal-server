@@ -143,7 +143,8 @@ sudo ss -lntp | grep -E ':3389|:3390'
 
 До персонального входа должен работать greeter, без автологина личных
 пользователей. Frontend слушает **127.0.0.1:3389**, поэтому одного WireGuard
-IP гостя для прямого RDP недостаточно. На компьютере клиента откройте SSH-forward
+IP гостя для прямого RDP при настройках по умолчанию недостаточно.
+Прямой доступ описан ниже. Для SSH-forward на компьютере клиента выполните
 (замените пользователя, ключ и адрес на свои):
 
 ```sh
@@ -164,6 +165,59 @@ sudo openssl x509 -in /var/lib/plasmalogin/.local/state/plasma-rdp/cert.pem \
 входа выберите `native-a` или `native-b` в Plasma Login Manager и введите
 персональный пароль. Встроенный транспортный сертификат самоподписанный.
 Backend-порты не открывайте в LAN/WireGuard: маршрутизацию выполняет frontend.
+
+### Прямой доступ по WireGuard, в том числе из Guacamole
+
+Вместо SSH-forward можно привязать frontend к конкретному IPv4-адресу
+WireGuard-интерфейса ВМ. Этот адрес должен быть назначен **самой ВМ**.
+В актуальном dispatcher доступны параметры `PLASMA_RDP_LISTEN_ADDRESS`
+и `PLASMA_RDP_PORT`; значения по умолчанию — `127.0.0.1` и `3389`.
+Изменение требует установки актуального `runtime/dispatcher.py`
+как `/usr/local/libexec/plasma-rdp-dispatcher`.
+
+```sh
+sudo install -m755 runtime/dispatcher.py /usr/local/libexec/plasma-rdp-dispatcher
+sudo systemctl edit plasma-rdp-dispatch.service
+```
+
+В override укажите свой адрес вместо примерного `10.77.0.10`:
+
+```ini
+[Unit]
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Environment=PLASMA_RDP_LISTEN_ADDRESS=10.77.0.10
+Environment=PLASMA_RDP_PORT=3389
+RestartSec=5
+```
+
+```sh
+sudo systemctl daemon-reload
+sudo systemctl restart plasma-rdp-dispatch
+sudo ss -lntp | grep ':3389'
+```
+
+Перезапуск dispatcher разрывает текущие RDP-транспорты, сохраняя личные
+сеансы Plasma. На старте ВМ адрес должен появиться до запуска dispatcher;
+при позднем появлении интерфейса служба повторит запуск через 5 секунд.
+Backend-порты по-прежнему слушают loopback. Не заменяйте их адреса на
+WireGuard/LAN и не отключайте `plasma-rdp-isolation`.
+
+В Guacamole задайте протокол RDP, hostname = WireGuard IP ВМ, port = 3389,
+username = `greeter`, password = транспортный пароль, security mode = NLA,
+domain оставьте пустым. Персональный пароль вводится затем в PLM.
+Сеть **сервера guacd**, а не только компьютера с браузером, должна иметь
+маршрут к WireGuard IP ВМ. KRdp отправляет LoadBalanceInfo без нового
+имени сервера: после личного входа клиент возвращается на тот же адрес/порт.
+
+Сертификат стенда самоподписанный. Для обычной проверки сертификата настройте
+доверие на стороне guacd и подходящее имя/SAN. В отдельном лабораторном
+подключении Guacamole альтернативой является `Ignore server certificate`;
+это отключает проверку сертификата только для данного подключения.
+Прямой RDP negotiation по WireGuard проверен 13 декабря 2026;
+полный вход через Guacamole на этой ВМ этим сетевым тестом не подтверждается.
 
 ## Обход выбора VirtIO вместо VGEM на UTM
 

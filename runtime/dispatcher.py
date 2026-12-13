@@ -8,7 +8,8 @@ import secrets
 import socket
 import struct
 
-PUBLIC_PORT = 3389
+LISTEN_ADDRESS = os.environ.get("PLASMA_RDP_LISTEN_ADDRESS", "127.0.0.1")
+PUBLIC_PORT = int(os.environ.get("PLASMA_RDP_PORT", "3389"))
 GREETER_PORT = 3390
 SESSION_PORTS = range(3391, 3411)
 CONTROL_PATH = "/run/plasma-rdp-dispatch/control.sock"
@@ -143,9 +144,9 @@ async def main():
     os.umask(0o077)
     control = await asyncio.start_unix_server(dispatcher.issue, CONTROL_PATH, limit=32)
     async with control:
-        server = await asyncio.start_server(dispatcher.client, "127.0.0.1", PUBLIC_PORT)
+        server = await asyncio.start_server(dispatcher.client, LISTEN_ADDRESS, PUBLIC_PORT)
         async with server:
-            logging.warning("RDP dispatcher listening at 127.0.0.1:%d", PUBLIC_PORT)
+            logging.warning("RDP dispatcher listening at %s:%d", LISTEN_ADDRESS, PUBLIC_PORT)
             await server.serve_forever()
 
 
