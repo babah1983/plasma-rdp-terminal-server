@@ -1,0 +1,6 @@
+[100%] Built target krdpserver
+[100%] Built target krdpserver
+[100%] Built target plasmalogin
+[100%] Built target KPipeWire
+[ 41%] Built target KPipeWire
+[100%] Built target KPipeWireRecord

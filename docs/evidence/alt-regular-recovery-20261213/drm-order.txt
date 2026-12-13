@@ -1,0 +1,6 @@
+devices=2
+bus=0 available=5 node0=/dev/dri/card1 node2=/dev/dri/renderD129
+bus=4 available=5 node0=/dev/dri/card0 node2=/dev/dri/renderD128 faux=vgem
+devices=2
+bus=4 available=5 node0=/dev/dri/card0 node2=/dev/dri/renderD128 faux=vgem
+bus=0 available=5 node0=/dev/dri/card1 node2=/dev/dri/renderD129

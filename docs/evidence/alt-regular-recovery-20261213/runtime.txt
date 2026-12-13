@@ -1,0 +1,11 @@
+active
+active
+active
+/etc/pam.d/plasmalogin: OK
+/etc/pam.d/plasmalogin-autologin: OK
+/etc/pam.d/plasmalogin-greeter: OK
+   2375 kwin_wayland_wr
+   2379 kwin_wayland
+   2386 krdpserver
+   3341 kate
+   3346 konsole

@@ -45,6 +45,9 @@ independent experiment, not an official KDE or OpenAI product.
 
 ## Сборка и проверка
 
+**ALT Linux:** [пошаговая подготовка среды и сборка](docs/ALT-BUILD.md).
+Команды Debian ниже для ALT не подходят; названия development-пакетов отличаются.
+
 [Инструкция для Debian sid](docs/BUILD.md) · [Архитектура и ограничения](docs/ARCHITECTURE.md)
 · [Проверки и известные проблемы](docs/TESTING.md)
 · [Проверка публикационной сборки](docs/BUILD-VERIFICATION.md)

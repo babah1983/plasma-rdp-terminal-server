@@ -1,0 +1,9 @@
+0 upgraded, 74 newly installed, 0 removed and 0 not upgraded.
+kwin-6.7.6-alt1.aarch64
+plasma-login-manager-6.7.6-alt1.aarch64
+qt6-base-devel-6.11.3-alt1.aarch64
+kf6-kcoreaddons-devel-6.32.0-alt1.aarch64
+libfreerdp3-devel-3.34.1-alt1.aarch64
+libdrm-2.4.134-alt1.aarch64
+kernel-image-6.18-6.18.66-alt2.aarch64
+kernel-image-6.18-6.18.67-alt1.aarch64
