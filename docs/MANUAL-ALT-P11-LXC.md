@@ -648,6 +648,25 @@ install -m755 build/alt-memory-notifier/build/bin/freememorynotifier.so \
 Укажите **IP своего CT из шага 3**, закрепите DHCP lease на DHCP-сервере, если
 адрес может меняться. Пример ниже обязательно заменить:
 
+**Перед выполнением блока замените `RDP_ADDRESS=192.168.1.73` на реальный IP
+своего контейнера**, например `RDP_ADDRESS=192.168.1.111`. Адрес `.73` — только
+пример, не обязательный адрес стенда. В этом профиле один и тот же IP используется:
+
+- для прослушивания брокера: `PLASMA_RDP_LISTEN_ADDRESS` в
+  `/etc/systemd/system/plasma-rdp-broker.service.d/listen.conf`;
+- в `subjectAltName` сертификата frontend и при выпуске пользовательских
+  сертификатов командами `plasma-rdp-issue-session-certificate`;
+- в обоих полях `hostname` подключений Guacamole из раздела 9 и в адресе
+  подключения Windows App.
+
+Для привязки брокера этот IP должен быть назначен сетевому интерфейсу CT.
+Команды ниже подставляют `$RDP_ADDRESS` в файлы при выполнении: последующее
+изменение переменной **не обновляет** уже записанный `listen.conf` или сертификаты.
+Если блок уже выполнен с чужим IP, исправьте `listen.conf`, перевыпустите
+сертификаты для своего IP и обновите клиентские подключения; после изменения
+systemd-конфигурации нужны `systemctl daemon-reload` и перезапуск брокера.
+При замене issuer клиентам потребуется заново проверить доверие к сертификату.
+
 ```bash
 RDP_ADDRESS=192.168.1.73
 install -d -m700 /etc/plasma-rdp-broker
@@ -709,6 +728,11 @@ PROPERTIES
 chown root:tomcat /etc/guacamole/guacamole.properties
 chmod 640 /etc/guacamole/guacamole.properties
 ```
+
+**В обоих полях `hostname` ниже замените `192.168.1.73` на тот же IP своего CT,
+который указали в `RDP_ADDRESS` в разделе 8**, например `192.168.1.111`.
+XML не подставляет переменную shell `$RDP_ADDRESS`: впишите сам IP явно.
+Он должен совпадать с адресом прослушивания брокера и адресом в сертификатах.
 
 Создайте `/etc/guacamole/user-mapping.xml` своим редактором. Вставьте ниже,
 замените `CHOOSE_WEB_PASSWORD`, `LINUX_PASSWORD_A`, `LINUX_PASSWORD_B`, сохраните
