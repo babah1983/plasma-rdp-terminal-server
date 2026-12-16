@@ -1,0 +1,58 @@
+Selected Apache error-handling backports to Guacamole 1.6.0, combined by Codex.
+GUACAMOLE-2221 (pwgcz): bf1b62d3c7a5aa3e76f45bd376491257e1f6c23a
+GUACAMOLE-2255 (Bradley Bennett): 22e019344519b67ceeb31e13e4bd334d919cae90
+GUACAMOLE-1938 (Steven T. Barnhart): 8b14025d47118ef13656ca2ffbdf26fe90342b3c
+Sources: https://github.com/apache/guacamole-server/commit/<commit-id>
+Apache-2.0; see upstream/guacamole-server-1.6.0/LICENSE.
+1938: only abort-on-wait-error and final error mapping are included, not
+its separate display-reconnect/sign-off handling. This profile uses display-update.
+
+--- a/src/protocols/rdp/rdp.c
++++ b/src/protocols/rdp/rdp.c
+@@ -466,6 +466,10 @@
+ 
+     }
+ 
++    /* GUACAMOLE-2221: a signalled handle can represent transport failure. */
++    if (freerdp_get_last_error(GUAC_RDP_CONTEXT(rdp_inst)) != FREERDP_ERROR_SUCCESS)
++        return -1;
++
+     /* Wait was successful */
+     return 1;
+ 
+@@ -615,16 +619,21 @@
+         /* Wait for data and construct a reasonable frame */
+ 
+         int wait_result = rdp_guac_client_wait_for_events(client, GUAC_RDP_MESSAGE_CHECK_INTERVAL);
+-        if (wait_result < 0)
++        if (wait_result < 0) {
++            /* GUACAMOLE-1938: stop rather than requesting another connection. */
++            guac_rdp_client_abort(client, rdp_inst);
+             break;
+-
+-        int connection_closing;
++        }
++
++        int connection_closing = 0;
+         do {
+ 
+             /* Handle any queued FreeRDP events (this may result in RDP messages
+              * being sent), aborting later if FreeRDP event handling fails */
+-            if (!guac_rdp_handle_events(rdp_client))
++            if (!guac_rdp_handle_events(rdp_client)) {
+                 wait_result = -1;
++                break;
++            }
+ 
+             /* Test whether the RDP server is closing the connection */
+ #ifdef HAVE_DISCONNECT_CONTEXT
+@@ -652,8 +661,7 @@
+ 
+         /* If a low-level connection error occurred, fail */
+         else if (wait_result < 0)
+-            guac_client_abort(client, GUAC_PROTOCOL_STATUS_UPSTREAM_UNAVAILABLE,
+-                    "Connection closed.");
++            guac_rdp_client_abort(client, rdp_inst);
+ 
+     }
+ 

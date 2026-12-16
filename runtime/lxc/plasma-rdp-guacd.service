@@ -1,0 +1,15 @@
+[Unit]
+Description=Patched Guacamole daemon for the Plasma RDP lab
+After=network.target
+
+[Service]
+User=guacd
+Group=guacd
+Environment=HOME=/var/lib/guacd
+Environment=LD_LIBRARY_PATH=/opt/plasma-rdp-guacamole/lib
+ExecStart=/opt/plasma-rdp-guacamole/sbin/guacd -f -b 127.0.0.1 -l 4822
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,4 @@
+Dec 16 12:03:21 kde-rdp-manual plasma-rdp-pointer-target[17872]: POINTER label=plasma-a x=500.00 y=350.00 width=1400 height=900 click=1
+Dec 16 12:03:21 kde-rdp-manual plasma-rdp-pointer-target[17876]: POINTER label=plasma-b x=600.00 y=400.00 width=1000 height=700 click=1
+Dec 16 12:05:51 kde-rdp-manual plasma-rdp-pointer-target[17872]: POINTER label=plasma-a x=448.00 y=300.00 width=896 height=600 click=2
+Dec 16 12:05:51 kde-rdp-manual plasma-rdp-pointer-target[17876]: POINTER label=plasma-b x=640.00 y=400.00 width=1280 height=800 click=2

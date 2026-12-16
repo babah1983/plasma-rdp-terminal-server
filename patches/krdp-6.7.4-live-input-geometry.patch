@@ -1,0 +1,35 @@
+--- a/src/PlasmaScreencastV1Session.cpp
++++ b/src/PlasmaScreencastV1Session.cpp
+@@ -7,6 +7,7 @@
+ #include <QGuiApplication>
+ #include <QMouseEvent>
+ #include <QQueue>
++#include <QScreen>
+ #include <QWaylandClientExtensionTemplate>
+ #include <qpa/qplatformnativeinterface.h>
+ 
+@@ -222,7 +223,23 @@
+     case QEvent::MouseMove: {
+         auto me = std::static_pointer_cast<QMouseEvent>(event);
+         auto position = me->position();
+-        auto logicalPosition = QPointF{(position.x() / size().width()) * logicalSize().width(), (position.y() / size().height()) * logicalSize().height()};
++        const auto frameSize = size();
++        auto logicalExtent = logicalSize();
++        if (const auto streamIndex = activeStream()) {
++            const auto screens = qApp->screens();
++            if (*streamIndex < 0 || *streamIndex >= screens.size()) {
++                return;
++            }
++            // A persistent screencast follows format changes, but its creation
++            // metadata retains the original logical size. Read the current
++            // output geometry so pointer coordinates follow the resized output.
++            logicalExtent = screens.at(*streamIndex)->size();
++        }
++        if (frameSize.isEmpty() || logicalExtent.isEmpty()) {
++            return;
++        }
++        const auto logicalPosition = QPointF{(position.x() / frameSize.width()) * logicalExtent.width(),
++                                             (position.y() / frameSize.height()) * logicalExtent.height()};
+         d->remoteInterface->pointer_motion_absolute(wl_fixed_from_double(logicalPosition.x()), wl_fixed_from_double(logicalPosition.y()));
+         break;
+     }

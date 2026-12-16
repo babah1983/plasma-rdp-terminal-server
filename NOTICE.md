@@ -67,3 +67,11 @@ Nowack в исходном авторском заголовке. Оно сох�
 
 Авторство локальной разработки ChatGPT/Codex и роль владельца стенда указаны
 в [AUTHORS.md](AUTHORS.md). Локальная серия не заявляется принятой upstream.
+## Apache Guacamole compatibility backports
+
+The Guacamole 1.6.0 compatibility patches also include selected Apache fixes:
+GUACAMOLE-2328 by Stu Dixon, GUACAMOLE-2221 by pwgcz,
+GUACAMOLE-2255 by Bradley Bennett, and selected GUACAMOLE-1938 changes
+by Steven T. Barnhart. Their Apache-2.0 license and authorship are retained.
+Codex adapted and integrated these backports; it did not author the upstream fixes.
+See [provenance and scope](docs/GUACAMOLE-FREERDP33.md).
