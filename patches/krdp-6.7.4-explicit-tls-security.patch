@@ -1,0 +1,16 @@
+Subject: Explicitly exclude HYBRID_EX from the TLS-only server profile
+
+FreeRDP 3.32 enables ExtSecurity by default independently of NlaSecurity.
+This server authenticates through its TLS/PAM path, not NTLM/SAM.
+See https://github.com/FreeRDP/FreeRDP/issues/13567
+
+--- a/src/RdpConnection.cpp
++++ b/src/RdpConnection.cpp
+@@ -356,6 +356,7 @@
+     freerdp_settings_set_bool(settings, FreeRDP_RdpSecurity, false);
+     freerdp_settings_set_bool(settings, FreeRDP_TlsSecurity, true);
+     freerdp_settings_set_bool(settings, FreeRDP_NlaSecurity, false);
++    freerdp_settings_set_bool(settings, FreeRDP_ExtSecurity, false);
+ 
+     freerdp_settings_set_uint32(settings, FreeRDP_OsMajorType, OSMAJORTYPE_UNIX);
+     // PSEUDO_XSERVER is apparently required for things to work properly.

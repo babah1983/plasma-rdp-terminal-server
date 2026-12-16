@@ -137,6 +137,7 @@ static int connection(int fd,const char *cert_path,const char *key_path) {
     freerdp_settings_set_bool(s,FreeRDP_RdpSecurity,FALSE);
     freerdp_settings_set_bool(s,FreeRDP_TlsSecurity,TRUE);
     freerdp_settings_set_bool(s,FreeRDP_NlaSecurity,FALSE);
+    freerdp_settings_set_bool(s,FreeRDP_ExtSecurity,FALSE);
     freerdp_settings_set_bool(s,FreeRDP_AudioPlayback,FALSE);
     freerdp_settings_set_uint32(s,FreeRDP_OsMajorType,OSMAJORTYPE_UNIX);
     freerdp_settings_set_uint32(s,FreeRDP_OsMinorType,OSMINORTYPE_PSEUDO_XSERVER);
