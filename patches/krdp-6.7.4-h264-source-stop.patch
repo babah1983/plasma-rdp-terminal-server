@@ -1,0 +1,44 @@
+--- a/server/SessionController.cpp
++++ b/server/SessionController.cpp
+@@ -205,7 +205,7 @@
+                     // KPipeWire 6.7's H.264 encoder still needs the legacy restart.
+                     if (connection->videoStream()->requiresSourceRestartOnResize()) {
+                         m_sessionStarted = false;
+-                        connection->videoStream()->setStreamingEnabled(false);
++                        connection->videoStream()->prepareSourceRestart();
+                         session->start();
+                     }
+                 } else {
+--- a/src/VideoStream.h
++++ b/src/VideoStream.h
+@@ -89,6 +89,9 @@
+     // Progressive follows format changes; the 6.7 H.264 path needs a new source.
+     bool requiresSourceRestartOnResize() const;
+ 
++    // Stop and join the consumer before the compositor removes its source node.
++    void prepareSourceRestart();
++
+     bool openChannel();
+ 
+ private:
+--- a/src/VideoStream.cpp
++++ b/src/VideoStream.cpp
+@@ -240,6 +240,18 @@
+ bool VideoStream::requiresSourceRestartOnResize() const
+ {
+     return d->activeEncodingMode != EncodingMode::Progressive;
++}
++
++void VideoStream::prepareSourceRestart()
++{
++    setStreamingEnabled(false);
++    // stop() only queues deactivation in the KPipeWire producer thread.
++    // Destroying the encoded stream waits for that thread and its PipeWire
++    // consumer to exit. The compositor source must stay alive until then.
++    if (d->encodedStream) {
++        d->encodedStream.reset();
++        qInfo() << "KRdp: H.264 consumer stopped before source replacement" << d->nodeId;
++    }
+ }
+ 
+ void VideoStream::setActiveEncodingMode(EncodingMode mode)
