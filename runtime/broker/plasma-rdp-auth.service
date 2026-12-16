@@ -1,0 +1,21 @@
+[Unit]
+Description=TLS and PAM authentication for Plasma RDP broker
+After=network.target
+
+[Service]
+ExecStart=/usr/local/libexec/plasma-rdp-auth-front /etc/plasma-rdp-broker/cert.pem /etc/plasma-rdp-broker/key.pem /run/plasma-rdp-broker/control.sock
+RuntimeDirectory=plasma-rdp-auth
+RuntimeDirectoryMode=0700
+Environment=HOME=/run/plasma-rdp-auth
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+LimitCORE=0
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

@@ -32,3 +32,10 @@
 +        pam_end(info.handle, pam_status);
 +    });
  
+@@ -535,4 +535,4 @@
+ 
+-    const QString username = QString::fromLatin1(freerdp_settings_get_string(settings, FreeRDP_Username));
+-    const QString password = QString::fromLatin1(freerdp_settings_get_string(settings, FreeRDP_Password));
++    const QString username = QString::fromUtf8(freerdp_settings_get_string(settings, FreeRDP_Username));
++    const QString password = QString::fromUtf8(freerdp_settings_get_string(settings, FreeRDP_Password));
+ 

@@ -1,0 +1,19 @@
+[Unit]
+Description=Persistent multi-user Plasma RDP session broker
+After=network-online.target plasma-rdp-auth.service
+Wants=network-online.target
+Requires=plasma-rdp-auth.service
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/libexec/plasma-rdp-broker/broker.py
+Environment=PLASMA_RDP_LISTEN_ADDRESS=127.0.0.1
+RuntimeDirectory=plasma-rdp-broker plasma-rdp-broker-verify
+RuntimeDirectoryMode=0700
+StateDirectory=plasma-rdp-broker
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=3
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

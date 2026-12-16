@@ -1,0 +1,133 @@
+--- a/src/RdpConnection.cpp
++++ b/src/RdpConnection.cpp
+@@ -10,2 +10,3 @@
+ #include "RdpConnection.h"
++#include "BrokerPeerCredentials.h"
+ 
+@@ -200,2 +201,3 @@
+     State state = State::Initial;
++    bool brokerAuthenticated = false;
+ 
+@@ -538,2 +540,12 @@
+ 
++    // PAM is checked by the root frontend. Require both its local transport
++    // and a separate TLS credential, never the cleartext routing cookie alone.
++    if (qEnvironmentVariableIntValue("PLASMA_RDP_BROKER_ROOT_TRANSPORT") == 1) {
++        if (username != KUser().loginName() || !brokerPeerIsRoot(int(d->socketHandle))) return false;
++        if (!d->brokerAuthenticated) {
++            d->brokerAuthenticated = brokerVerifySecret(password.toUtf8().toStdString());
++        }
++        return d->brokerAuthenticated;
++    }
++
+     if (d->server->usePAMAuthentication()) {
+--- a/src/Server.cpp
++++ b/src/Server.cpp
+@@ -15,2 +15,4 @@
+ #include "RdpConnection.h"
++#include "BrokerPeerCredentials.h"
++#include <winpr/winsock.h>
+ 
+@@ -165,2 +167,7 @@
+ {
++    if (qEnvironmentVariableIntValue("PLASMA_RDP_BROKER_ROOT_TRANSPORT") == 1
++        && !brokerPeerIsRoot(int(handle))) {
++        closesocket(SOCKET(handle));
++        return;
++    }
+     auto session = std::make_unique<RdpConnection>(this, handle);
+--- /dev/null
++++ b/src/BrokerPeerCredentials.h
+@@ -0,0 +1,92 @@
++// SPDX-License-Identifier: MIT
++// Codex/OpenAI: fail-closed credential check for the local broker transport.
++#pragma once
++#include <cstdint>
++#include <fstream>
++#include <iomanip>
++#include <sstream>
++#include <string>
++#ifdef __linux__
++#include <arpa/inet.h>
++#include <sys/socket.h>
++#include <sys/un.h>
++#include <sys/time.h>
++#include <unistd.h>
++#include <cstring>
++#endif
++
++inline bool brokerPeerIsRoot(int fd)
++{
++#ifdef __linux__
++    sockaddr_in local{}, peer{};
++    socklen_t localSize = sizeof(local), peerSize = sizeof(peer);
++    if (getsockname(fd, reinterpret_cast<sockaddr *>(&local), &localSize) != 0
++        || getpeername(fd, reinterpret_cast<sockaddr *>(&peer), &peerSize) != 0
++        || local.sin_family != AF_INET || peer.sin_family != AF_INET
++        || local.sin_addr.s_addr != htonl(INADDR_LOOPBACK)
++        || peer.sin_addr.s_addr != htonl(INADDR_LOOPBACK)) {
++        return false;
++    }
++    const auto endpoint = [](const sockaddr_in &address) {
++        std::ostringstream out;
++        out << std::uppercase << std::hex << std::setfill('0')
++            << std::setw(8) << address.sin_addr.s_addr << ':'
++            << std::setw(4) << ntohs(address.sin_port);
++        return out.str();
++    };
++    // Find the peer's established socket, not our own or the listener's UID.
++    const auto peerLocal = endpoint(peer), peerRemote = endpoint(local);
++    std::ifstream sockets("/proc/net/tcp");
++    std::string line;
++    std::getline(sockets, line);
++    while (std::getline(sockets, line)) {
++        std::istringstream row(line);
++        std::string slot, address, remote, state, queues, timer, retransmit;
++        uint64_t uid = UINT64_MAX;
++        if (row >> slot >> address >> remote >> state >> queues >> timer >> retransmit >> uid
++            && address == peerLocal && remote == peerRemote && state == "01") {
++            return uid == 0;
++        }
++    }
++#else
++    (void)fd;
++#endif
++    return false;
++}
++
++// A routing cookie travels before TLS and is not authentication. The separate
++// one-time credential arrives inside RDP TLS and is redeemed only for our UID.
++inline bool brokerVerifySecret(const std::string &credential)
++{
++#ifdef __linux__
++    if (credential.size() != 64) return false;
++    for (const char c : credential) {
++        if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return false;
++    }
++    const int fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
++    if (fd < 0) return false;
++    timeval timeout{2, 0};
++    setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
++    setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
++    sockaddr_un address{};
++    address.sun_family = AF_UNIX;
++    std::strcpy(address.sun_path, "/run/plasma-rdp-broker-verify/verify.sock");
++    bool valid = false;
++    if (connect(fd, reinterpret_cast<sockaddr *>(&address), sizeof(address)) == 0) {
++        ucred peer{};
++        socklen_t size = sizeof(peer);
++        if (getsockopt(fd, SOL_SOCKET, SO_PEERCRED, &peer, &size) == 0 && peer.uid == 0) {
++            const std::string request = credential + '\n';
++            char reply[3]{};
++            valid = send(fd, request.data(), request.size(), MSG_NOSIGNAL) == ssize_t(request.size())
++                && recv(fd, reply, sizeof(reply), MSG_WAITALL) == ssize_t(sizeof(reply))
++                && std::memcmp(reply, "OK\n", sizeof(reply)) == 0;
++        }
++    }
++    close(fd);
++    return valid;
++#else
++    (void)credential;
++    return false;
++#endif
++}
