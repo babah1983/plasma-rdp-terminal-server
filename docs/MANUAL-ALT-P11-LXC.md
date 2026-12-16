@@ -37,6 +37,11 @@ CT `0 → 100000`, 65536 идентификаторов. На Debian PVE с enfo
 **2026-12-15**. Не подменяйте их свежим `main`, Sisyphus или текущим p11 во время
 первого повторения. Для обновлений потребуется отдельная проверка совместимости.
 
+Можно создать CT двумя способами: [через pct create](#2а-host-создать-ct-командой)
+или [через web UI PVE](#2б-создать-ct-через-web-ui-pve).
+В обоих случаях сначала выполните раздел 1 и проверку архива в начале раздела 2.
+После создания пути сходятся в [проверке первого запуска](#2в-host-проверить-rootfs-и-выполнить-первый-запуск).
+
 ## 1. HOST: проверить ресурсы и выбрать устройства
 
 Запустите `bash` на PVE. Выберите свои значения; **20011 — пример, не резерв**:
@@ -110,6 +115,11 @@ echo '16c918a28806c64fd75b7b06ac4e930d24d900bc4ab478461630f9917f7ed0ad  alt-p11-
 обновлённая и заново проверенная инструкция. Здесь проверен SHA-256 по HTTPS;
 проверка подписи издателя GPG не заявляется. Сохраните исходный архив для повторения.
 
+### 2А. HOST: создать CT командой
+
+Выберите **либо 2А, либо 2Б**. После успешного `pct create` переходите сразу к 2В;
+повторно создавать контейнер через мастер не нужно.
+
 ```bash
 pct create "$CTID" "$LAB/alt-p11-rootfs-systemd-x86_64.tar.xz" \
   --hostname kde-rdp-manual --ostype altlinux \
@@ -125,6 +135,167 @@ pct config "$CTID"
 
 Ожидается `unprivileged: 1`, только три выбранных `devN`, без `unconfined`.
 Включён только nesting; privileged/keyctl/fuse/mknod не требуются.
+
+### 2Б. Создать CT через web UI PVE
+
+Этот вариант заменяет **только команду pct create из 2А**. Устройства VGEM и
+проверенный systemd-архив из предыдущих шагов нужны и здесь. Вкладка General мастера создания
+просмотрена в web UI нашего ALT PVE; вся цепочка установки ранее проверялась с
+созданием через CLI. Отдельный полный проход установки через GUI пока не выполнен.
+
+#### Положить проверенный rootfs в хранилище шаблонов
+
+У хранилища шаблонов и диска контейнера разные роли. На нашем PVE **local**
+поддерживает `Container template`, а **Digma1** — диски CT. ZFS storage Digma1
+не нужно превращать в хранилище архивов.
+
+В **AltSRV → Shell** запустите `bash`. Если это новая вкладка Shell, восстановите
+переменные раздела 1; здесь и далее **20011 — пример**, используйте выбранный
+свободный CT ID, который затем введёте в мастере:
+
+```bash
+set -e
+CTID=20011
+STORE=Digma1
+BRIDGE=vmbr0
+LAB=/var/lib/vz/kde-rdp-manual
+TEMPLATE_STORE=local
+TEMPLATE_NAME=alt-p11-rootfs-systemd-x86_64.tar.xz
+
+pct list
+qm list
+pvesm status --content vztmpl
+test ! -e /etc/pve/lxc/$CTID.conf
+test ! -e /etc/pve/qemu-server/$CTID.conf
+cd "$LAB"
+echo '16c918a28806c64fd75b7b06ac4e930d24d900bc4ab478461630f9917f7ed0ad  alt-p11-rootfs-systemd-x86_64.tar.xz' | sha256sum -c -
+TEMPLATE_PATH=$(pvesm path "$TEMPLATE_STORE:vztmpl/$TEMPLATE_NAME")
+printf 'Template destination: %s\n' "$TEMPLATE_PATH"
+```
+
+Должно быть `OK`; для `local` нашего хоста путь —
+`/var/lib/vz/template/cache/alt-p11-rootfs-systemd-x86_64.tar.xz`.
+Если файл назначения уже существует, сначала проверьте его хеш. При другом
+содержимом остановитесь: не перезаписывайте чужой шаблон тем же именем.
+Следующий блок копирует только при отсутствии файла:
+
+```bash
+if test -e "$TEMPLATE_PATH"; then
+    echo "16c918a28806c64fd75b7b06ac4e930d24d900bc4ab478461630f9917f7ed0ad  $TEMPLATE_PATH" | sha256sum -c -
+else
+    install -m644 "$LAB/$TEMPLATE_NAME" "$TEMPLATE_PATH"
+    echo "16c918a28806c64fd75b7b06ac4e930d24d900bc4ab478461630f9917f7ed0ad  $TEMPLATE_PATH" | sha256sum -c -
+fi
+```
+
+`TEMPLATE_STORE` должен быть активным хранилищем с поддержкой `vztmpl`, каталог
+назначения должен существовать. Для другого хоста выберите подходящее хранилище
+из вывода `pvesm status --content vztmpl`.
+
+Альтернатива при скачанном архиве на своём компьютере: **local (AltSRV) →
+CT Templates → Upload**, выбрать этот `.tar.xz`. После загрузки всё равно
+проверьте SHA-256 файла на хосте по команде выше. Далее в мастере выбирается
+один и тот же проверенный архив, независимо от способа его переноса.
+
+#### Пройти Create CT
+
+Откройте **Create CT** в верхней панели PVE. Английские подписи ниже соответствуют
+просмотренному интерфейсу; при другой локализации ориентируйтесь на смысл поля.
+
+| Вкладка | Что указать |
+| --- | --- |
+| General | Node: `AltSRV`; CT ID: выбранный свободный номер, например `20011`; Hostname: `kde-rdp-manual` |
+| General | **Unprivileged container: включено**, **Nesting: включено**, Add to HA: выключено |
+| General | Задайте свой тестовый root-пароль и подтверждение; SSH public key(s) — при необходимости свой публичный ключ |
+| Template | Storage: `local`; Template: `alt-p11-rootfs-systemd-x86_64.tar.xz` |
+| Disks | Storage: `Digma1`; Disk size: `32` GiB |
+| CPU | Cores: `2`; лимит CPU и CPU units будут явно заданы после создания |
+| Memory | Memory: `4096` MiB; Swap: `1024` MiB |
+| Network | Name: `eth0`; Bridge: `vmbr0`; IPv4: DHCP; Firewall: включён; VLAN tag — пусто, если мост не требует VLAN |
+| DNS | Настройки узла, если они доступны из CT; иначе свой доступный DNS-сервер |
+| Confirm | Сверьте параметры; **Start after created: выключено**; затем Finish |
+
+Пароль вводите самостоятельно; закрытый SSH-ключ в PVE не загружается.
+После Finish дождитесь **Task viewer → Status: OK**. Контейнер должен быть
+**stopped**. Не запускайте его до следующих двух этапов. Если случайно включили
+автоматический запуск, остановите **только свой новый CT** перед донастройкой.
+
+#### HOST: донастроить остановленный CT
+
+Вернитесь в **AltSRV → Shell → bash**. Переменные не разделяются между вкладками:
+снова задайте **тот же CT ID, который только что создали**, и свои узлы VGEM,
+проверенные в разделе 1. Здесь прежний `test ! -e ...conf` уже **не выполняется**:
+контейнер теперь существует.
+
+```bash
+set -e
+CTID=20011
+STORE=Digma1
+BRIDGE=vmbr0
+LAB=/var/lib/vz/kde-rdp-manual
+
+pct config "$CTID"
+pct status "$CTID"
+test "$(pct status "$CTID")" = 'status: stopped'
+pct config "$CTID" | grep -qx 'unprivileged: 1'
+modprobe vgem
+ls -l /dev/dri /dev/udmabuf
+```
+
+Перед продолжением сверьте CT ID, hostname, rootfs/storage и сеть в выводе.
+Если `unprivileged: 1` отсутствует — не преобразуйте случайно выбранный контейнер:
+проверьте параметры созданного нового CT. Снова определите VGEM по sysfs, как
+в разделе 1; номера `card0/renderD129` ниже — пример нашего хоста, а не универсальные
+имена. Нельзя вместо них передавать физический GPU или весь `/dev/dri`.
+
+```bash
+VGEM_CARD=/dev/dri/card0
+VGEM_RENDER=/dev/dri/renderD129
+test -c "$VGEM_CARD"
+test -c "$VGEM_RENDER"
+test -c /dev/udmabuf
+readlink -f "/sys/class/drm/$(basename "$VGEM_CARD")/device"
+readlink -f "/sys/class/drm/$(basename "$VGEM_RENDER")/device"
+```
+
+Оба пути должны относиться к VGEM (`/sys/devices/faux/vgem` на проверенном ядре).
+Затем задайте параметры, эквивалентные варианту 2А:
+
+```bash
+pct set "$CTID" --ostype altlinux --features nesting=1 \
+  --cores 2 --cpulimit 2 --cpuunits 50 --memory 4096 --swap 1024 --onboot 0 \
+  --dev0 "path=$VGEM_CARD,uid=0,gid=450,mode=0660" \
+  --dev1 path=/dev/udmabuf,uid=0,gid=450,mode=0660 \
+  --dev2 "path=$VGEM_RENDER,uid=0,gid=450,mode=0660"
+pct config "$CTID"
+```
+
+Это команды **хоста**, не Console внутри CT. В просмотренном ALT PVE `ostype`
+поддерживает `altlinux`; на обычном Debian PVE такой выбор может отсутствовать —
+не подменяйте платформу или тип ОС в этом рецепте без отдельной проверки.
+
+Проверьте в итоговом конфиге:
+
+- `unprivileged: 1`, `features: nesting=1`, `ostype: altlinux`, `onboot: 0`;
+- `cores: 2`, `cpulimit: 2`, `cpuunits: 50`, `memory: 4096`, `swap: 1024`;
+- `rootfs` на выбранном ZFS storage, `size=32G`;
+- `net0`: `name=eth0`, нужный bridge, `ip=dhcp`, `firewall=1`;
+- только три нужных `dev0/dev1/dev2`, с `uid=0,gid=450,mode=0660`.
+
+Если Disks или Network заполнены иначе — исправьте их в **Resources / Network**
+этого остановленного нового CT. `pct set` выше не меняет диск или сетевой адрес.
+Переходите к **2В**, а после успешной проверки первого запуска — к **разделу 3**.
+Блок `pct create` из 2А при этом полностью пропускается.
+
+### 2В. HOST: проверить rootfs и выполнить первый запуск
+
+Этот этап общий для обоих способов создания. В HOST должны быть заданы `CTID`
+и `LAB`; CT должен быть остановлен. Сначала ещё раз проверьте:
+
+```bash
+pct config "$CTID"
+test "$(pct status "$CTID")" = 'status: stopped'
+```
 
 **Особенность ALT PVE 9.1-alt/ZFS.** PVE переносит владельца staging-каталога
 на rootfs при старте. Для этого **остановленного нового CT со стандартной картой**
