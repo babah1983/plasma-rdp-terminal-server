@@ -1,0 +1,8 @@
+Dec 16 15:27:11.554036 kde-rdp-rehearsal plasma-rdp-direct-server[7155]: KRdp: applied virtual output mode QSize(752, 910)
+Dec 16 15:27:11.590307 kde-rdp-rehearsal plasma-rdp-direct-server[7155]: kpipewire_logging: Stream error:  target not found
+Dec 16 15:27:11.593442 kde-rdp-rehearsal plasma-rdp-direct-server[7155]: kpipewire_logging: PipeWire remote error:  -2 target not found
+Dec 16 15:27:11.620902 kde-rdp-rehearsal plasma-rdp-direct-server[7155]: kpipewire_record_logging: Forcing encoder to "libx264"
+Dec 16 15:27:11.687984 kde-rdp-rehearsal plasma-rdp-direct-server[7155]: KRdp: graphics surface reset QSize(752, 910) surface 3
+Dec 16 15:27:12.124776 kde-rdp-rehearsal plasma-rdp-direct-server[7155]: KRdp: applied virtual output mode QSize(752, 480)
+Dec 16 15:27:12.298699 kde-rdp-rehearsal plasma-rdp-direct-server[7155]: kpipewire_record_logging: Forcing encoder to "libx264"
+Dec 16 15:27:12.345037 kde-rdp-rehearsal plasma-rdp-direct-server[7155]: KRdp: graphics surface reset QSize(752, 480) surface 4

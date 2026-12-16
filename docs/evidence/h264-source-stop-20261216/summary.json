@@ -1,0 +1,89 @@
+{
+  "duration_s": 900,
+  "common_cuts": 6,
+  "individual_b_disconnects": 1,
+  "applied_modes": 27,
+  "joined_consumers": 27,
+  "target_not_found_lines": 0,
+  "collector_errors": 0,
+  "users": {
+    "plasma-a": {
+      "samples": 91,
+      "first_utc": "2026-12-16T15:59:30.964126+00:00",
+      "last_utc": "2026-12-16T16:14:30.964743+00:00",
+      "last_elapsed_s": 900.0,
+      "max_sample_gap_s": 10.069999999999936,
+      "pids": {
+        "pid": [
+          "30033"
+        ],
+        "kate_pid": [
+          "992"
+        ],
+        "kwin_pid": [
+          "393"
+        ]
+      },
+      "max_threads": 24,
+      "max_fds": 69,
+      "max_swap_mib": 0.0,
+      "rss_mib": {
+        "first": 151.7265625,
+        "last": 132.90625,
+        "max": 173.46484375
+      },
+      "pss_mib": {
+        "first": 86.0517578125,
+        "last": 83.265625,
+        "max": 105.3486328125
+      },
+      "private_dirty_mib": {
+        "first": 67.86328125,
+        "last": 70.0234375,
+        "max": 84.29296875
+      }
+    },
+    "plasma-b": {
+      "samples": 91,
+      "first_utc": "2026-12-16T15:59:30.981000+00:00",
+      "last_utc": "2026-12-16T16:14:30.986240+00:00",
+      "last_elapsed_s": 900.0,
+      "max_sample_gap_s": 10.069999999999936,
+      "pids": {
+        "pid": [
+          "30041"
+        ],
+        "kate_pid": [
+          "1002"
+        ],
+        "kwin_pid": [
+          "411"
+        ]
+      },
+      "max_threads": 24,
+      "max_fds": 69,
+      "max_swap_mib": 0.0,
+      "rss_mib": {
+        "first": 151.63671875,
+        "last": 135.0703125,
+        "max": 166.66015625
+      },
+      "pss_mib": {
+        "first": 85.7744140625,
+        "last": 85.537109375,
+        "max": 101.201171875
+      },
+      "private_dirty_mib": {
+        "first": 67.74609375,
+        "last": 72.21484375,
+        "max": 82.8671875
+      }
+    }
+  },
+  "client_returns": 13,
+  "applied_mode_to_join_ms": {
+    "min": 4.482,
+    "median": 16.192999999999998,
+    "max": 141.273
+  }
+}

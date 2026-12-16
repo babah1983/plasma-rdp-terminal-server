@@ -1,0 +1,47 @@
+producer_wakeup: queued work, early stop, late work, 1000 two-worker shutdowns passed
+surface=1 size=256x192 decode=1 corners_painted=0 policy=old-partial
+surface=2 size=384x256 decode=1 corners_painted=0 policy=old-partial
+surface=3 size=128x128 decode=1 corners_painted=0 policy=old-partial
+surface=1 size=256x192 decode=1 corners_painted=1 policy=full-first-frame
+surface=2 size=384x256 decode=1 corners_painted=1 policy=full-first-frame
+surface=3 size=128x128 decode=1 corners_painted=1 policy=full-first-frame
+suppress_output_owner_thread=1 close_owner_thread=1
+button_position_press=1 release_at_origin=1 extended=1 motion=1
+Prepared patched sources: /home/builder/plasma-rdp-terminal-server/build/h264-verify-sources
+Fresh series matches compiled source
+runtime libKRdp matches build: PASS
+runtime krdpserver matches build: PASS
+e5b7483f4a8e39a7b45ef7228dc0bc637944289d17f47b537b8a4cb661562659  /opt/system-krdp-display/lib/libKRdp.so.6.7.4
+7664c4b8e76227d09b09ffd5e11ef191504897476f5e5a4cc1b9005bf991aa31  /opt/system-krdp-display/bin/krdpserver
+ActiveState=inactive
+Result=success
+ExecMainStatus=0
+plasma-a   30033 krdpserver
+plasma-b   30041 krdpserver
+plasma-a     992 kate
+plasma-b    1002 kate
+plasma-a     393 kwin_wayland
+plasma-b     411 kwin_wayland
+Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+0      0          127.0.0.1:3392     127.0.0.1:36920 users:(("krdpserver",pid=30041,fd=12))
+0      0          127.0.0.1:59314    127.0.0.1:3391  users:(("python3",pid=34112,fd=10))
+0      0          127.0.0.1:36920    127.0.0.1:3392  users:(("python3",pid=34112,fd=12))
+0      0       192.168.1.75:3389  192.168.1.57:54264 users:(("python3",pid=34112,fd=9))
+0      0          127.0.0.1:3391     127.0.0.1:59314 users:(("krdpserver",pid=30033,fd=15))
+0      0       192.168.1.75:3389  192.168.1.57:54490 users:(("python3",pid=34112,fd=11))
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+/etc/pve/lxc/104.conf: OK
+/etc/pve/lxc/105.conf: OK
+/etc/pve/lxc/110.conf: OK
+/etc/pve/lxc/20010.conf: OK
+/etc/pve/lxc/234050.conf: OK
+/etc/pve/qemu-server/100.conf: OK
+/etc/pve/qemu-server/101.conf: OK
+/etc/pve/qemu-server/103.conf: OK
+/etc/pve/qemu-server/106.conf: OK
+/etc/pve/qemu-server/107.conf: OK
+/etc/pve/qemu-server/234001.conf: OK
+    984 kate
+   1382 kate
