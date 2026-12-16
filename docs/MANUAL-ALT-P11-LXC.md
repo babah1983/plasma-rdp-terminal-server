@@ -71,7 +71,8 @@ modprobe vgem
 ls -l /dev/dri /dev/udmabuf
 for node in /sys/class/drm/card* /sys/class/drm/renderD*; do
     test -e "$node/device/driver" || continue
-    printf '%s -> %s\n' "$node" "$(readlink -f "$node/device/driver")"
+    printf '%s\n  device: %s\n  driver: %s\n' "$node" \
+        "$(readlink -f "$node/device")" "$(readlink -f "$node/device/driver")"
 done
 ```
 
@@ -81,6 +82,21 @@ done
 Сверяйте `readlink -f /sys/class/drm/ИМЯ/device`: оба VGEM-узла относятся
 к `/sys/devices/faux/vgem` на проверенном ядре, не PCI GPU. При отсутствии VGEM/udmabuf
 остановитесь и проверьте поддержку ядра хоста.
+
+**Выбирайте по sysfs, а не по номеру `cardN` или одному слову `faux`.**
+На нашем хосте проверка даёт:
+
+| Узел в `/dev/dri` | `device` в sysfs | `device/driver` в sysfs | Выбор для этого стенда |
+| --- | --- | --- | --- |
+| `card0` | `/sys/devices/faux/vgem` | `/sys/bus/faux/drivers/faux_driver` | Да, primary VGEM |
+| `renderD129` | `/sys/devices/faux/vgem` | `/sys/bus/faux/drivers/faux_driver` | Да, render-node того же VGEM |
+| `card1` | `/sys/devices/pci0000:00/0000:00:08.1/0000:08:00.0` | `/sys/bus/pci/drivers/amdgpu` | Нет, физическая видеокарта |
+| `renderD128` | `/sys/devices/pci0000:00/0000:00:08.1/0000:08:00.0` | `/sys/bus/pci/drivers/amdgpu` | Нет, render-node физической видеокарты |
+
+`faux` — шина программного устройства, `vgem` в пути — нужное устройство.
+Primary и render-node должны вести к **одному и тому же VGEM device**.
+Путь с `pci…` и драйвером `amdgpu` в этом примере относится к физической AMD GPU.
+Номера узлов на другом хосте или после перезагрузки могут отличаться.
 
 После сверки задайте **свои** узлы:
 
@@ -259,7 +275,13 @@ readlink -f "/sys/class/drm/$(basename "$VGEM_RENDER")/device"
 ```
 
 Оба пути должны относиться к VGEM (`/sys/devices/faux/vgem` на проверенном ядре).
-Затем задайте параметры, эквивалентные варианту 2А:
+Далее выберите **один** способ добавления устройств: командой ниже или через
+диалог web UI из следующего подраздела. В обоих случаях остаются обязательными
+проверки rootfs и первого запуска из 2В.
+
+##### Вариант 1: параметры и устройства через Shell
+
+Задайте параметры, эквивалентные варианту 2А:
 
 ```bash
 pct set "$CTID" --ostype altlinux --features nesting=1 \
@@ -274,6 +296,55 @@ pct config "$CTID"
 поддерживает `altlinux`; на обычном Debian PVE такой выбор может отсутствовать —
 не подменяйте платформу или тип ОС в этом рецепте без отдельной проверки.
 
+##### Вариант 2: устройства через Resources → Add → Device Passthrough
+
+Выполните в **HOST Shell** только оставшуюся донастройку, без `--devN`:
+
+```bash
+pct set "$CTID" --ostype altlinux --features nesting=1 \
+  --cores 2 --cpulimit 2 --cpuunits 50 --memory 4096 --swap 1024 --onboot 0
+```
+
+Ресурсы выше — профиль примера. Если сознательно выбрали больше RAM/CPU при
+создании CT, согласуйте значения с этим выбором перед выполнением команды.
+
+В web UI откройте **свой остановленный CT → Resources → Add → Device
+Passthrough**. В диалоге **Add: Device** включите **Advanced**. Добавьте три
+устройства по одному, каждый раз явно заполняя все поля:
+
+| Device Path | UID in CT | GID in CT | Access Mode in CT | Read only |
+| --- | --- | --- | --- | --- |
+| `/dev/dri/card0` — свой проверенный primary VGEM | `0` | **`450`** | `0660` | Выключено |
+| `/dev/udmabuf` | `0` | **`450`** | `0660` | Выключено |
+| `/dev/dri/renderD129` — свой проверенный render-node VGEM | `0` | **`450`** | `0660` | Выключено |
+
+**Не оставляйте GID in CT со значением по умолчанию `0`: нужно `450` для
+каждого из трёх устройств.** Эта группа будет создана внутри CT ниже как
+`plasma-rdp-render`. Здесь вводятся идентификаторы **внутри контейнера**,
+не GID группы хоста и не смещённые значения `100000`/`100450`.
+`0660` даёт чтение и запись владельцу и группе; Read only должен быть выключен.
+Если в разделе 3 обнаружится, что GID 450 уже занят, используйте согласованный
+свободный GID и здесь, и при создании группы.
+
+После заполнения нажмите **Add**; повторите для остальных устройств. Для уже
+добавленного узла выберите строку **Device (devN) → Edit**, исправьте поля и
+нажмите **OK**. Если строка уже существует, второй раз её не добавляйте.
+Пути `card0/renderD129` в таблице — пример нашего хоста: обязательно сверьте
+их с sysfs по разделу 1 перед нажатием Add.
+
+Порядок добавления определяет номера `dev0/dev1/dev2`, но не работу устройств:
+`dev1=renderD129, dev2=udmabuf` так же допустимо, как обратный порядок в CLI.
+Нужны ровно три выбранных устройства с правильными правами. Не добавляйте
+`card1`/`renderD128` из примера: это физическая amdgpu, а не VGEM.
+
+Параметры `path`, `uid`, `gid`, `mode` соответствуют опциям `dev[n]` в
+[справке PVE pct.conf](https://github.com/proxmox/pve-docs/blob/master/generated/pct.conf.5-opts.adoc).
+Поля диалога сверены со снимками ALT PVE; полный проход установки через GUI
+пока остаётся отдельной проверкой.
+
+##### Проверка после любого из двух вариантов
+
+В **HOST Shell** выполните `pct config "$CTID"`.
 Проверьте в итоговом конфиге:
 
 - `unprivileged: 1`, `features: nesting=1`, `ostype: altlinux`, `onboot: 0`;
