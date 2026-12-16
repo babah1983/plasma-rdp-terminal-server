@@ -8,8 +8,8 @@ See https://github.com/FreeRDP/FreeRDP/issues/13567
 +++ b/src/RdpConnection.cpp
 @@ -356,6 +356,7 @@
      freerdp_settings_set_bool(settings, FreeRDP_RdpSecurity, false);
-     freerdp_settings_set_bool(settings, FreeRDP_TlsSecurity, true);
-     freerdp_settings_set_bool(settings, FreeRDP_NlaSecurity, false);
+     freerdp_settings_set_bool(settings, FreeRDP_TlsSecurity, !labNla);
+     freerdp_settings_set_bool(settings, FreeRDP_NlaSecurity, labNla);
 +    freerdp_settings_set_bool(settings, FreeRDP_ExtSecurity, false);
  
      freerdp_settings_set_uint32(settings, FreeRDP_OsMajorType, OSMAJORTYPE_UNIX);
