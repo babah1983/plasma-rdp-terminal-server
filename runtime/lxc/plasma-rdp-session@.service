@@ -6,6 +6,11 @@ Requires=systemd-user-sessions.service
 [Service]
 User=%i
 PAMName=login
+# pam_systemd consumes these while opening PAM, before ExecStart runs.
+Environment=XDG_SESSION_TYPE=wayland
+Environment=XDG_SESSION_CLASS=user
+Environment=XDG_SESSION_DESKTOP=KDE
+Environment=XDG_CURRENT_DESKTOP=KDE
 WorkingDirectory=~
 ExecStart=/usr/local/libexec/plasma-rdp-direct-session
 Restart=on-failure
