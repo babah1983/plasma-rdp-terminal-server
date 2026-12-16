@@ -12,6 +12,7 @@ Plasma Login Manager, and an unprivileged ALT LXC with an on-demand PAM broker.
 двух сеансов Windows App](docs/WINDOWS-APP-LXC-20261216.md).
 [Полный час в Windows App: 13 возвратов, resize и память](docs/WINDOWS-APP-HOUR-20261216.md).
 [Устранение H.264 target not found и повторная проверка](docs/H264-SOURCE-STOP-20261216.md).
+[Полный час на исправленной H.264-сборке](docs/WINDOWS-H264-HOUR-20261216.md).
 
 Экспериментальный сервер сеансов KDE Plasma: один RDP-адрес, отдельные
 Wayland-сеансы и возврат к открытым приложениям после обрыва. Это

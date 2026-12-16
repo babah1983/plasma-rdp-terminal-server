@@ -1,0 +1,150 @@
+2026-12-16T16:49:01.031072+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(1512, 948)
+2026-12-16T16:49:01.051105+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T16:49:01.167605+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T16:49:01.378405+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(1512, 948) surface 3
+2026-12-16T16:50:15.556249+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(752, 480)
+2026-12-16T16:50:15.570186+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T16:50:15.727419+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T16:50:15.832860+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 480) surface 2
+2026-12-16T16:51:36.957405+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T16:51:37.014604+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(1512, 948) surface 1
+2026-12-16T16:51:38.884344+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T16:51:38.904940+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T16:51:38.967865+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T16:51:39.117101+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 916) surface 2
+2026-12-16T16:51:53.893533+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T16:51:53.917853+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 480) surface 1
+2026-12-16T16:52:00.738119+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T16:52:00.745957+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T16:52:00.812760+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T16:52:00.910672+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 916) surface 2
+2026-12-16T16:57:49.036058+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(752, 886)
+2026-12-16T16:57:49.047242+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T16:57:49.175010+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T16:57:49.247614+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 886) surface 3
+2026-12-16T16:57:49.609565+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(752, 480)
+2026-12-16T16:57:49.617448+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T16:57:49.802252+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T16:57:49.838992+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 480) surface 4
+2026-12-16T16:58:03.933437+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(1512, 948)
+2026-12-16T16:58:03.963976+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T16:58:04.074845+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T16:58:04.206362+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(1512, 948) surface 3
+2026-12-16T16:59:41.372630+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T16:59:41.396963+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 480) surface 1
+2026-12-16T16:59:50.565318+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T16:59:50.585828+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T16:59:50.830792+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T16:59:50.942485+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 916) surface 2
+2026-12-16T17:00:17.732978+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:00:17.807290+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(1512, 948) surface 1
+2026-12-16T17:00:19.769076+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T17:00:19.847732+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:00:19.952986+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:00:20.057329+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 916) surface 2
+2026-12-16T17:05:00.805915+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(1512, 948)
+2026-12-16T17:05:00.812105+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:05:00.957064+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:05:01.039445+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(1512, 948) surface 3
+2026-12-16T17:12:54.499254+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:12:54.538981+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 916) surface 1
+2026-12-16T17:13:15.979138+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:13:16.051415+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(1512, 948) surface 1
+2026-12-16T17:13:17.760244+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T17:13:17.807296+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:13:17.890638+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:13:17.973487+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 916) surface 2
+2026-12-16T17:15:00.296757+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(1512, 948)
+2026-12-16T17:15:00.302459+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:15:00.352440+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:15:00.430750+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(1512, 948) surface 3
+2026-12-16T17:15:09.860141+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(752, 480)
+2026-12-16T17:15:09.867214+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T17:15:09.959174+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:15:10.029841+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 480) surface 2
+2026-12-16T17:15:23.314846+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:15:23.337900+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 480) surface 1
+2026-12-16T17:15:29.751032+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T17:15:29.774128+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T17:15:29.945205+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:15:29.999998+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 916) surface 2
+2026-12-16T17:15:49.560444+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:15:49.634110+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(1512, 948) surface 1
+2026-12-16T17:15:51.594208+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T17:15:51.598633+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:15:51.710407+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:15:51.771527+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 916) surface 2
+2026-12-16T17:18:39.555725+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:18:39.596990+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 916) surface 1
+2026-12-16T17:21:13.624102+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(752, 480)
+2026-12-16T17:21:13.675952+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:21:13.791253+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:21:13.843128+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 480) surface 2
+2026-12-16T17:21:22.455642+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(1512, 948)
+2026-12-16T17:21:22.462949+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T17:21:22.656182+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:21:22.902578+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(1512, 948) surface 3
+2026-12-16T17:21:40.657152+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:21:40.717078+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(1512, 948) surface 1
+2026-12-16T17:21:42.462067+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T17:21:42.562389+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T17:21:42.594864+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:21:42.712060+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 916) surface 2
+2026-12-16T17:22:09.843883+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:22:09.870927+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 480) surface 1
+2026-12-16T17:22:17.923354+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T17:22:17.935082+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:22:18.260459+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:22:18.456722+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 916) surface 2
+2026-12-16T17:25:53.151211+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(1512, 948)
+2026-12-16T17:25:53.164885+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:25:53.392623+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:25:53.523080+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(1512, 948) surface 3
+2026-12-16T17:26:06.730073+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(752, 906)
+2026-12-16T17:26:06.743320+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T17:26:06.844313+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:26:06.922943+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 906) surface 3
+2026-12-16T17:26:07.379433+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(752, 480)
+2026-12-16T17:26:07.390695+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T17:26:07.481984+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:26:07.557119+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 480) surface 4
+2026-12-16T17:27:22.635131+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:27:22.660005+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 480) surface 1
+2026-12-16T17:27:30.227566+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T17:27:30.388355+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T17:27:30.493696+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:27:30.757351+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 916) surface 2
+2026-12-16T17:27:42.405200+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:27:42.480031+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(1512, 948) surface 1
+2026-12-16T17:27:44.206209+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T17:27:44.219979+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:27:44.251908+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:27:44.351986+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 916) surface 2
+2026-12-16T17:27:48.075742+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(1504, 916)
+2026-12-16T17:27:48.200560+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:27:48.275382+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:27:48.433054+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(1504, 916) surface 3
+2026-12-16T17:27:48.686421+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T17:27:48.691252+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:27:48.801621+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:27:48.883354+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 916) surface 4
+2026-12-16T17:32:16.298689+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(1512, 948)
+2026-12-16T17:32:16.354493+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:32:16.574040+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:32:16.727236+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(1512, 948) surface 5
+2026-12-16T17:32:25.767510+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(1512, 948)
+2026-12-16T17:32:25.776213+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T17:32:25.983642+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:32:26.248991+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(1512, 948) surface 3
+2026-12-16T17:33:43.436691+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:33:43.494787+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(1512, 948) surface 1
+2026-12-16T17:33:45.333518+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T17:33:45.345008+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: H.264 consumer stopped before source replacement 45
+2026-12-16T17:33:45.525295+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:33:45.633353+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30033]: KRdp: graphics surface reset QSize(752, 916) surface 2
+2026-12-16T17:34:01.657611+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:34:01.764136+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(1512, 948) surface 1
+2026-12-16T17:34:03.479319+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: applied virtual output mode QSize(752, 916)
+2026-12-16T17:34:03.557392+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: H.264 consumer stopped before source replacement 44
+2026-12-16T17:34:03.633328+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: kpipewire_record_logging: Forcing encoder to "libx264"
+2026-12-16T17:34:03.790804+00:00 kde-rdp-rehearsal plasma-rdp-direct-server[30041]: KRdp: graphics surface reset QSize(752, 916) surface 2

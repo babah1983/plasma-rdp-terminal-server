@@ -1,0 +1,33 @@
+ActiveState=inactive
+Result=success
+ExecMainStatus=0
+plasma-a   30033 krdpserver
+plasma-b   30041 krdpserver
+plasma-a     992 kate
+plasma-b    1002 kate
+plasma-a     393 kwin_wayland
+plasma-b     411 kwin_wayland
+Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+0      0          127.0.0.1:40238    127.0.0.1:3391  users:(("python3",pid=50759,fd=10))
+0      0          127.0.0.1:3391     127.0.0.1:40238 users:(("krdpserver",pid=30033,fd=15))
+0      0          127.0.0.1:50814    127.0.0.1:3392  users:(("python3",pid=50759,fd=12))
+0      0       192.168.1.75:3389  192.168.1.57:51601 users:(("python3",pid=50759,fd=11))
+0      0       192.168.1.75:3389  192.168.1.57:51573 users:(("python3",pid=50759,fd=9))
+0      0          127.0.0.1:3392     127.0.0.1:50814 users:(("krdpserver",pid=30041,fd=12))
+Runtime library matches tested build: PASS
+e5b7483f4a8e39a7b45ef7228dc0bc637944289d17f47b537b8a4cb661562659  /opt/system-krdp-display/lib/libKRdp.so.6.7.4
+7664c4b8e76227d09b09ffd5e11ef191504897476f5e5a4cc1b9005bf991aa31  /opt/system-krdp-display/bin/krdpserver
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+/etc/pve/lxc/104.conf: OK
+/etc/pve/lxc/105.conf: OK
+/etc/pve/lxc/110.conf: OK
+/etc/pve/lxc/20010.conf: OK
+/etc/pve/lxc/234050.conf: OK
+/etc/pve/qemu-server/100.conf: OK
+/etc/pve/qemu-server/101.conf: OK
+/etc/pve/qemu-server/103.conf: OK
+/etc/pve/qemu-server/106.conf: OK
+/etc/pve/qemu-server/107.conf: OK
+/etc/pve/qemu-server/234001.conf: OK
