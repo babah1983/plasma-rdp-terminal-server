@@ -1,0 +1,108 @@
+{
+  "rdp-lab": {
+    "samples": 360,
+    "elapsed_first": 0.0,
+    "elapsed_last": 3600.0,
+    "pid": [
+      "2523"
+    ],
+    "kate_pid": [
+      "984"
+    ],
+    "kwin_pid": [
+      "423"
+    ],
+    "threads": [
+      8,
+      15
+    ],
+    "fds": [
+      27,
+      69,
+      70,
+      74,
+      75
+    ],
+    "first_mib": {
+      "rss_kib": 103.0352,
+      "pss_kib": 57.251,
+      "private_dirty_kib": 44.0977
+    },
+    "last_mib": {
+      "rss_kib": 100.0664,
+      "pss_kib": 57.4795,
+      "private_dirty_kib": 47.7539
+    },
+    "peak_rss_mib": 120.4414,
+    "warm_17_19_mib": {
+      "rss_kib": 107.8242,
+      "pss_kib": 59.3945,
+      "private_dirty_kib": 47.5312
+    },
+    "final_55_60_mib": {
+      "rss_kib": 100.125,
+      "pss_kib": 57.5098,
+      "private_dirty_kib": 47.7539
+    },
+    "late_15min_slope_mib_per_min": {
+      "rss_kib": -0.00951,
+      "pss_kib": 0.009758,
+      "private_dirty_kib": 0.002271
+    },
+    "max_sample_gap_s": 10.54,
+    "max_swap_kib": 0
+  },
+  "rdp-lab-b": {
+    "samples": 360,
+    "elapsed_first": 0.0,
+    "elapsed_last": 3600.0,
+    "pid": [
+      "2529"
+    ],
+    "kate_pid": [
+      "1382"
+    ],
+    "kwin_pid": [
+      "1150"
+    ],
+    "threads": [
+      8,
+      15
+    ],
+    "fds": [
+      27,
+      66,
+      69,
+      70,
+      75
+    ],
+    "first_mib": {
+      "rss_kib": 100.9805,
+      "pss_kib": 54.9424,
+      "private_dirty_kib": 41.8828
+    },
+    "last_mib": {
+      "rss_kib": 101.668,
+      "pss_kib": 58.9287,
+      "private_dirty_kib": 49.2227
+    },
+    "peak_rss_mib": 118.6016,
+    "warm_17_19_mib": {
+      "rss_kib": 109.375,
+      "pss_kib": 60.8867,
+      "private_dirty_kib": 49.0586
+    },
+    "final_55_60_mib": {
+      "rss_kib": 101.7266,
+      "pss_kib": 58.959,
+      "private_dirty_kib": 49.2188
+    },
+    "late_15min_slope_mib_per_min": {
+      "rss_kib": -0.05601,
+      "pss_kib": -0.033606,
+      "private_dirty_kib": -0.015312
+    },
+    "max_sample_gap_s": 10.54,
+    "max_swap_kib": 0
+  }
+}

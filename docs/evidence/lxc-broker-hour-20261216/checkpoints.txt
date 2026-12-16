@@ -1,0 +1,372 @@
+2026-12-16T04:22:00Z
+baseline-after-first-resize snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T04:21:51.623047+00:00,120.48,rdp-lab,2523,109676,59903,46524,15,75,19361,984,423,0,2048
+2026-12-16T04:21:51.645993+00:00,120.48,rdp-lab-b,2529,107604,58138,46452,15,75,16415,1382,1150,0,0
+2026-12-16T04:23:03Z
+cycle-01-b cut-b
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T04:23:01.857794+00:00,190.72,rdp-lab,2523,109680,59879,46528,15,75,19526,984,423,0,2048
+2026-12-16T04:23:01.872744+00:00,190.72,rdp-lab-b,2529,107604,58147,46452,15,75,16576,1382,1150,0,0
+2026-12-16T04:24:24Z
+cycle-02-both cut-both
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T04:24:22.118534+00:00,270.98,rdp-lab,2523,109744,59090,46596,15,75,19780,984,423,0,2048
+2026-12-16T04:24:22.135311+00:00,270.98,rdp-lab-b,2529,105732,55019,42556,15,75,16736,1382,1150,0,0
+2026-12-16T04:24:44Z
+cycle-02-small snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 448x314
+rdp-lab-b
+	Geometry: 0,0 648x404
+2026-12-16T04:24:42.194277+00:00,291.06,rdp-lab,2523,107752,57096,44620,15,75,19820,984,423,0,2048
+2026-12-16T04:24:42.212213+00:00,291.06,rdp-lab-b,2529,106744,56028,43584,15,75,16777,1382,1150,0,0
+2026-12-16T04:24:53Z
+cycle-02-large snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1728x972
+rdp-lab-b
+	Geometry: 0,0 1728x972
+2026-12-16T04:24:52.231780+00:00,301.09,rdp-lab,2523,111772,61158,48692,15,75,19854,984,423,0,2048
+2026-12-16T04:24:52.262644+00:00,301.09,rdp-lab-b,2529,111912,61238,48804,15,75,16812,1382,1150,0,0
+2026-12-16T04:26:24Z
+cycle-02-restored snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T04:26:22.579295+00:00,391.44,rdp-lab,2523,111424,61085,48704,15,75,20379,984,423,0,2048
+2026-12-16T04:26:22.595520+00:00,391.44,rdp-lab-b,2529,111552,61153,48804,15,75,17305,1382,1150,0,0
+2026-12-16T04:29:46Z
+cycle-03-both cut-both
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T04:29:43.248868+00:00,592.11,rdp-lab,2523,111460,61126,48748,15,75,21133,984,423,0,2048
+2026-12-16T04:29:43.263028+00:00,592.11,rdp-lab-b,2529,111564,61170,48824,15,75,17974,1382,1150,0,0
+2026-12-16T04:30:03Z
+cycle-03-small snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 576x360
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T04:30:03.309228+00:00,612.17,rdp-lab,2523,106584,56966,44808,15,75,21177,984,423,0,2048
+2026-12-16T04:30:03.325458+00:00,612.17,rdp-lab-b,2529,105524,55846,43720,15,75,18013,1382,1150,0,0
+2026-12-16T04:31:13Z
+cycle-03-b-resized snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 720x404
+2026-12-16T04:31:03.502070+00:00,672.37,rdp-lab,2523,106592,56996,44848,15,75,21318,984,423,0,2048
+2026-12-16T04:31:03.523681+00:00,672.37,rdp-lab-b,2529,106464,56808,44692,15,75,18109,1382,1150,0,0
+2026-12-16T04:35:00Z
+cycle-04-a cut-a
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T04:34:54.231644+00:00,903.1,rdp-lab,2523,106584,56993,44848,15,75,21847,984,423,0,2048
+2026-12-16T04:34:54.244553+00:00,903.1,rdp-lab-b,2529,106480,56829,44716,15,75,18741,1382,1150,0,0
+2026-12-16T04:35:21Z
+cycle-04-small snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 648x404
+rdp-lab-b
+	Geometry: 0,0 608x346
+2026-12-16T04:35:14.289228+00:00,923.15,rdp-lab,2523,106380,56788,44640,15,75,21891,984,423,0,2048
+2026-12-16T04:35:14.303527+00:00,923.15,rdp-lab-b,2529,106480,56828,44716,15,75,18798,1382,1150,0,0
+2026-12-16T04:35:32Z
+cycle-04-large snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1728x972
+rdp-lab-b
+	Geometry: 0,0 1840x1038
+2026-12-16T04:35:24.319034+00:00,933.18,rdp-lab,2523,106412,56820,44672,15,75,21911,984,423,0,2048
+2026-12-16T04:35:24.333934+00:00,933.18,rdp-lab-b,2529,105380,55728,43616,15,75,18815,1382,1150,0,0
+2026-12-16T04:39:53Z
+cycle-05-both cut-both
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T04:39:45.134575+00:00,1194.0,rdp-lab,2523,110408,60820,48672,15,75,22824,984,423,0,2048
+2026-12-16T04:39:45.149771+00:00,1194.0,rdp-lab-b,2529,112072,62424,50312,15,75,19909,1382,1150,0,0
+2026-12-16T04:40:09Z
+cycle-05-small snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 648x404
+rdp-lab-b
+	Geometry: 0,0 720x404
+2026-12-16T04:40:05.195954+00:00,1214.06,rdp-lab,2523,106692,57099,44956,15,75,22881,984,423,0,2048
+2026-12-16T04:40:05.209251+00:00,1214.06,rdp-lab-b,2529,104488,54836,42720,15,75,19949,1382,1150,0,0
+2026-12-16T04:41:10Z
+cycle-05-large snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1728x972
+rdp-lab-b
+	Geometry: 0,0 1840x1038
+2026-12-16T04:41:05.397957+00:00,1274.26,rdp-lab,2523,110568,61033,48912,15,75,23145,984,423,0,2048
+2026-12-16T04:41:05.415579+00:00,1274.26,rdp-lab-b,2529,121448,69522,55096,15,75,20433,1382,1150,0,0
+2026-12-16T04:44:31Z
+cycle-06-b cut-b
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T04:44:26.069324+00:00,1474.93,rdp-lab,2523,110564,61037,48920,15,75,23803,984,423,0,2048
+2026-12-16T04:44:26.083725+00:00,1474.93,rdp-lab-b,2529,112360,62774,50684,15,75,21161,1382,1150,0,0
+2026-12-16T04:44:50Z
+cycle-06-small snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 648x404
+rdp-lab-b
+	Geometry: 0,0 720x404
+2026-12-16T04:44:46.130583+00:00,1495.0,rdp-lab,2523,110424,61008,48920,15,75,23875,984,423,0,2048
+2026-12-16T04:44:46.147465+00:00,1495.0,rdp-lab-b,2529,105168,55696,43636,15,75,21207,1382,1150,0,0
+2026-12-16T04:45:56Z
+cycle-06-large snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1728x972
+rdp-lab-b
+	Geometry: 0,0 1840x1038
+2026-12-16T04:45:46.330942+00:00,1555.2,rdp-lab,2523,110004,60910,48924,15,75,24158,984,423,0,2048
+2026-12-16T04:45:46.344569+00:00,1555.2,rdp-lab-b,2529,111460,62310,50352,15,75,21700,1382,1150,0,0
+2026-12-16T04:49:37Z
+cycle-07-both cut-both
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T04:49:37.062936+00:00,1785.93,rdp-lab,2523,109972,60924,48952,15,75,25022,984,423,0,2048
+2026-12-16T04:49:37.078740+00:00,1785.93,rdp-lab-b,2529,111436,62332,50388,15,75,22461,1382,1150,0,0
+2026-12-16T04:50:01Z
+cycle-07-small snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 648x404
+rdp-lab-b
+	Geometry: 0,0 720x404
+2026-12-16T04:49:57.129521+00:00,1805.99,rdp-lab,2523,105192,56563,44664,15,75,25065,984,423,0,2048
+2026-12-16T04:49:57.144376+00:00,1805.99,rdp-lab-b,2529,104312,55627,43756,15,75,22498,1382,1150,0,0
+2026-12-16T04:51:04Z
+cycle-07-large snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1728x972
+rdp-lab-b
+	Geometry: 0,0 1840x1038
+2026-12-16T04:50:57.343031+00:00,1866.21,rdp-lab,2523,108824,60518,48724,15,75,25314,984,423,0,2048
+2026-12-16T04:50:57.357445+00:00,1866.21,rdp-lab-b,2529,110420,62058,50292,15,75,22753,1382,1150,0,0
+2026-12-16T04:54:27Z
+cycle-08-both cut-both
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T04:54:17.974686+00:00,2066.84,rdp-lab,2523,108844,60528,48728,15,75,25941,984,423,0,2048
+2026-12-16T04:54:17.990416+00:00,2066.84,rdp-lab-b,2529,110496,62124,50368,15,75,23418,1382,1150,0,0
+2026-12-16T04:54:45Z
+cycle-08-small snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 648x404
+rdp-lab-b
+	Geometry: 0,0 720x404
+2026-12-16T04:54:38.042959+00:00,2086.91,rdp-lab,2523,104468,56393,44780,15,75,25991,984,423,0,2048
+2026-12-16T04:54:38.058021+00:00,2086.91,rdp-lab-b,2529,102440,54311,42740,15,75,23465,1382,1150,0,0
+2026-12-16T04:55:48Z
+cycle-08-large snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1728x972
+rdp-lab-b
+	Geometry: 0,0 1840x1038
+2026-12-16T04:55:48.331283+00:00,2157.2,rdp-lab,2523,108228,60305,48824,15,75,26326,984,423,0,2048
+2026-12-16T04:55:48.347598+00:00,2157.2,rdp-lab-b,2529,109860,61883,50440,15,75,23831,1382,1150,0,0
+2026-12-16T04:59:18Z
+cycle-09-both cut-both
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T04:59:08.963745+00:00,2357.83,rdp-lab,2523,108208,60298,48824,15,75,26920,984,423,0,2048
+2026-12-16T04:59:08.984457+00:00,2357.83,rdp-lab-b,2529,109852,61888,50452,15,75,24484,1382,1150,0,0
+2026-12-16T04:59:35Z
+cycle-09-small snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 648x404
+rdp-lab-b
+	Geometry: 0,0 720x404
+2026-12-16T04:59:29.034772+00:00,2377.9,rdp-lab,2523,108328,60417,48944,15,75,26959,984,423,0,2048
+2026-12-16T04:59:29.051165+00:00,2377.9,rdp-lab-b,2529,101896,53931,42496,15,75,24528,1382,1150,0,0
+2026-12-16T05:00:42Z
+cycle-09-large snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1728x972
+rdp-lab-b
+	Geometry: 0,0 1840x1038
+2026-12-16T05:00:39.274552+00:00,2448.14,rdp-lab,2523,108208,60297,48824,15,75,27204,984,423,0,2048
+2026-12-16T05:00:39.288512+00:00,2448.14,rdp-lab-b,2529,109660,61695,50260,15,75,24904,1382,1150,0,0
+2026-12-16T05:04:09Z
+cycle-10-both cut-both
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T05:03:59.933413+00:00,2648.8,rdp-lab,2523,108196,60287,48816,15,75,27932,984,423,0,2048
+2026-12-16T05:03:59.948159+00:00,2648.8,rdp-lab-b,2529,109724,61761,50328,15,75,25596,1382,1150,0,0
+2026-12-16T05:04:29Z
+cycle-10-small snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 648x404
+rdp-lab-b
+	Geometry: 0,0 720x404
+2026-12-16T05:04:19.991632+00:00,2668.86,rdp-lab,2523,104332,56424,44952,15,75,27982,984,423,0,2048
+2026-12-16T05:04:20.009622+00:00,2668.86,rdp-lab-b,2529,103380,55418,43984,15,75,25639,1382,1150,0,0
+2026-12-16T05:04:44Z
+cycle-10-large snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1728x972
+rdp-lab-b
+	Geometry: 0,0 1840x1038
+2026-12-16T05:04:40.065068+00:00,2688.92,rdp-lab,2523,102680,55720,44948,15,70,28030,984,423,0,2048
+2026-12-16T05:04:40.098872+00:00,2688.92,rdp-lab-b,2529,102452,55039,43912,15,75,25679,1382,1150,0,0
+2026-12-16T05:05:09Z
+final-plateau-start snapshot
+984 /usr/bin/kate /home/rdp-lab/upower-disabled-check.txt
+1382 /usr/bin/kate -b
+2523 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/rdp-lab/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab/.local/state/plasma-rdp-direct/key.pem
+2529 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/rdp-lab-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/rdp-lab-b/.local/state/plasma-rdp-direct/key.pem
+rdp-lab
+	Geometry: 0,0 1200x886
+rdp-lab-b
+	Geometry: 0,0 1152x720
+2026-12-16T05:05:00.668407+00:00,2709.53,rdp-lab,2523,105832,59645,48856,15,75,28173,984,423,0,2048
+2026-12-16T05:05:00.694085+00:00,2709.53,rdp-lab-b,2529,106544,60703,50348,15,70,25770,1382,1150,0,0
