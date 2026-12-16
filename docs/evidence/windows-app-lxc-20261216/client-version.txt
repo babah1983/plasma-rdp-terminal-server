@@ -1,0 +1,3 @@
+Windows App for macOS: 11.4.5
+macOS: 27.3
+Native built-in display, no browser device-metrics override.

@@ -8,8 +8,8 @@ Plasma Login Manager, and an unprivileged ALT LXC with an on-demand PAM broker.
 [Проверка инструкции на чистом CT](docs/MANUAL-ALT-P11-LXC-TEST-20261216.md).
 Она включает создание CT, зависимости, сборку, Guacamole и два отдельных сеанса
 без PLM и автологина. Исходники и архив пакетов закреплены по версии.
-Клиент этого LXC-рецепта — Guacamole; переход к личному сеансу из Windows App
-пока не прошёл проверку, подробности в протоколе.
+Проверены Guacamole и прямой Windows App: [исправление сертификатов и тест
+двух сеансов Windows App](docs/WINDOWS-APP-LXC-20261216.md).
 
 Экспериментальный сервер сеансов KDE Plasma: один RDP-адрес, отдельные
 Wayland-сеансы и возврат к открытым приложениям после обрыва. Это

@@ -1,0 +1,7 @@
+Journal window: 2026-12-16 14:26:08–14:41:30 UTC
+Dec 16 14:27:36 kde-rdp-rehearsal plasma-rdp-direct-server[6847]: kpipewire_logging: Stream error:  target not found
+Dec 16 14:27:36 kde-rdp-rehearsal plasma-rdp-direct-server[6847]: kpipewire_logging: PipeWire remote error:  -2 target not found
+Dec 16 14:28:22 kde-rdp-rehearsal plasma-rdp-direct-server[6847]: kpipewire_logging: Stream error:  target not found
+Dec 16 14:28:22 kde-rdp-rehearsal plasma-rdp-direct-server[6847]: kpipewire_logging: PipeWire remote error:  -2 target not found
+Dec 16 14:32:38 kde-rdp-rehearsal plasma-rdp-direct-server[7155]: kpipewire_logging: Stream error:  target not found
+Dec 16 14:32:38 kde-rdp-rehearsal plasma-rdp-direct-server[7155]: kpipewire_logging: PipeWire remote error:  -2 target not found

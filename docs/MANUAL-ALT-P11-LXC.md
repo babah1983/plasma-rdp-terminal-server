@@ -14,8 +14,8 @@ CT `0 → 100000`, 65536 идентификаторов. На Debian PVE с enfo
 
 [Протокол повторения на чистом контейнере](MANUAL-ALT-P11-LXC-TEST-20261216.md):
 сборка из публичного commit, холодный старт, два пользователя, три обрыва.
-**Клиент этого рецепта — Guacamole. Windows App пока не прошёл переключение
-frontend → пользовательский KRdp; это известное ограничение текущего брокера.**
+Также проверен прямой Windows App: [настройка сертификатов, клиента и результаты](WINDOWS-APP-LXC-20261216.md).
+Ниже Guacamole остаётся первым клиентом для пошаговой приёмки.
 
 ## 0. Что приготовить
 
@@ -31,7 +31,7 @@ frontend → пользовательский KRdp; это известное о
 не переносятся между оболочками автоматически.
 
 Исходники закреплены на коммите
-`7e2473ad5703e250c38a46ba8e1a4d23835a3135`, пакеты — на архиве p11
+`143f51a13196cd7d786ca0cdc047f1b1cd2ccb5f`, пакеты — на архиве p11
 **2026-12-15**. Не подменяйте их свежим `main`, Sisyphus или текущим p11 во время
 первого повторения. Для обновлений потребуется отдельная проверка совместимости.
 
@@ -199,7 +199,7 @@ su - builder
 ```bash
 git clone https://github.com/babah1983/plasma-rdp-terminal-server.git
 cd plasma-rdp-terminal-server
-git checkout 7e2473ad5703e250c38a46ba8e1a4d23835a3135
+git checkout 143f51a13196cd7d786ca0cdc047f1b1cd2ccb5f
 git rev-parse HEAD
 exit
 ```
@@ -307,6 +307,7 @@ install -m644 runtime/broker/broker.py /usr/local/libexec/plasma-rdp-broker/brok
 install -m644 runtime/dispatcher.py /usr/local/libexec/plasma-rdp-broker/rdp_transport.py
 install -m755 runtime/broker/user-setup.sh /usr/local/libexec/plasma-rdp-user-setup
 install -m755 runtime/broker/enroll-user.sh /usr/local/libexec/plasma-rdp-enroll-user
+install -m755 runtime/broker/issue-session-certificate.sh /usr/local/libexec/plasma-rdp-issue-session-certificate
 install -m644 runtime/user-kwin.conf /usr/local/share/plasma-rdp-broker/user-kwin.conf
 install -m644 runtime/broker/plasma-rdp-auth.service /etc/systemd/system/
 install -m644 runtime/broker/plasma-rdp-broker.service /etc/systemd/system/
@@ -337,6 +338,7 @@ install -d -m700 /etc/plasma-rdp-broker
 umask 077
 openssl req -x509 -newkey rsa:2048 -nodes -days 7 \
   -subj /CN=plasma-rdp-manual-lab -addext "subjectAltName=IP:$RDP_ADDRESS" \
+  -addext "basicConstraints=critical,CA:TRUE,pathlen:0" \
   -keyout /etc/plasma-rdp-broker/key.pem -out /etc/plasma-rdp-broker/cert.pem
 chmod 600 /etc/plasma-rdp-broker/*.pem
 install -d /etc/systemd/system/plasma-rdp-broker.service.d
@@ -349,6 +351,8 @@ useradd -m -s /bin/bash plasma-b
 passwd plasma-a
 passwd plasma-b
 /usr/local/libexec/plasma-rdp-enroll-user plasma-a plasma-b
+/usr/local/libexec/plasma-rdp-issue-session-certificate plasma-a "$RDP_ADDRESS"
+/usr/local/libexec/plasma-rdp-issue-session-certificate plasma-b "$RDP_ADDRESS"
 systemctl daemon-reload
 systemctl enable plasma-rdp-broker.service
 ```
@@ -356,7 +360,12 @@ systemctl enable plasma-rdp-broker.service
 Пароли вводятся интерактивно, не в командной строке. Не добавляйте пользователей
 в shadow/auth/wheel и не выдавайте ACL к `/etc/tcb`. Root frontend проверяет PAM,
 backend получает одноразовый UID-bound секрет. У каждого backend свой закрытый
-ключ; ключ frontend в home не копируется.
+ключ; ключ frontend в home не копируется. Сертификаты пользователей содержат
+внешний IP и подписаны сертификатом лабораторного frontend, который в этом
+семидневном профиле также служит issuer. Это не промышленная схема PKI.
+Листовые сертификаты действуют до 6 дней, короче issuer; перед истечением
+их нужно перевыпустить. При смене issuer клиент заново проверяет доверие.
+При неверном IP или истекающем issuer helper останавливается с ошибкой.
 
 **Не выполняйте** `enable plasma-rdp-session@plasma-a` или `@plasma-b`:
 рабочие столы запускаются брокером после успешного входа, не при загрузке.
@@ -455,7 +464,9 @@ sed -i 's@^JAVA_OPTS="@JAVA_OPTS="-Xms64m -Xmx512m @' /etc/tomcat/tomcat.conf
 
 `ignore-cert=true` ограничен этими двумя профилями с тестовыми семидневными
 самоподписанными сертификатами. Для эксплуатации нужна проверяемая PKI для
-frontend и backend; автоматизация её выпуска здесь ещё не реализована.
+frontend и backend. Helper выше выпускает только краткоживущие лабораторные
+сертификаты; управление промышленной PKI, отзывом и автоматическим продлением
+в этом рецепте не реализовано.
 HTTP web-интерфейс используйте только в изолированной LAN/VPN, без публикации
 в Интернет. Для внешнего доступа необходим HTTPS/reverse proxy.
 
@@ -540,6 +551,14 @@ pct exec "$CTID" -- systemctl restart plasma-rdp-broker.service
 «Выход» в меню Plasma завершает desktop и приложения. Переподключение после
 выхода создаёт новый сеанс. Сохранение приложений при обрыве **не означает**
 их сохранение после перезагрузки CT/хоста.
+
+## 12.1. Прямой Windows App
+
+После приёмки Guacamole можно отключить его клиентов и повторить тест через
+Windows App: [точные параметры RDP, доверие issuer и протокол](WINDOWS-APP-LXC-20261216.md).
+Backend-сертификат для `127.0.0.1` здесь не подходит: внешний клиент приходит
+по IP CT, в том числе после перенаправления. Не копируйте закрытый ключ
+frontend пользователям и не отключайте проверку всех сертификатов клиента.
 
 ## 13. Диагностика и границы результата
 

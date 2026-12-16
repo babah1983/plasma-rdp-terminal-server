@@ -1,0 +1,44 @@
+Built /home/builder/plasma-rdp-terminal-server/build/broker/plasma-rdp-auth-front
+SOURCE_RUNTIME_MATCH=YES
+active
+active
+active
+active
+992 /usr/bin/kate -b
+1002 /usr/bin/kate -b
+393 /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-0 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xwayland-xauthority /run/user/1001/xauth_hEXthU --virtual --width 1280 --height 800 --xwayland
+411 /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-0 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :1 --xwayland-xauthority /run/user/1002/xauth_sgguDM --virtual --width 1280 --height 800 --xwayland
+6847 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3392 --certificate /home/plasma-b/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/plasma-b/.local/state/plasma-rdp-direct/key.pem
+7155 /opt/system-krdp-display/bin/krdpserver --plasma --monitor 0 --address 127.0.0.1 --port 3391 --certificate /home/plasma-a/.local/state/plasma-rdp-direct/cert.pem --certificate-key /home/plasma-a/.local/state/plasma-rdp-direct/key.pem
+State Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+ESTAB 0      0          127.0.0.1:56248    127.0.0.1:3391  users:(("python3",pid=8449,fd=10))
+ESTAB 0      0          127.0.0.1:47724    127.0.0.1:3392  users:(("python3",pid=8449,fd=12))
+ESTAB 0      0          127.0.0.1:3391     127.0.0.1:56248 users:(("krdpserver",pid=7155,fd=13))
+ESTAB 0      0          127.0.0.1:3392     127.0.0.1:47724 users:(("krdpserver",pid=6847,fd=11))
+ESTAB 0      0       192.168.1.75:3389  192.168.1.57:60781 users:(("python3",pid=8449,fd=9))
+ESTAB 0      0       192.168.1.75:3389  192.168.1.57:60879 users:(("python3",pid=8449,fd=11))
+TEMP_CERT_PROBE_REMOVED=YES
+USER=plasma-a
+subject=CN=192.168.1.75
+issuer=CN=plasma-rdp-manual-lab
+notBefore=Dec 16 14:26:08 2026 GMT
+notAfter=Dec 22 14:26:08 2026 GMT
+sha256 Fingerprint=EF:57:43:AA:B3:B5:B3:B4:44:54:41:04:80:1A:39:33:BA:C0:5C:82:13:91:2E:63:FD:8F:3F:20:23:10:C2:D4
+/home/plasma-a/.local/state/plasma-rdp-direct/cert.pem: OK
+USER=plasma-b
+subject=CN=192.168.1.75
+issuer=CN=plasma-rdp-manual-lab
+notBefore=Dec 16 14:23:05 2026 GMT
+notAfter=Dec 22 14:23:05 2026 GMT
+sha256 Fingerprint=3E:55:C4:98:23:BA:0D:A0:77:B2:9A:34:CF:D0:73:87:BB:63:44:10:78:71:4D:7A:AB:F2:1C:34:BF:99:67:BB
+/home/plasma-b/.local/state/plasma-rdp-direct/cert.pem: OK
+test_exact_established_socket_owner (__main__.Registry.test_exact_established_socket_owner) ... ok
+test_persistent_unique_ports_and_uid_reuse_rejected (__main__.Registry.test_persistent_unique_ports_and_uid_reuse_rejected) ... ok
+test_tls_credential_uid_expiry_and_single_use (__main__.Registry.test_tls_credential_uid_expiry_and_single_use) ... ok
+test_real_socket_uid_and_wrong_owner_rejected (__main__.Routing.test_real_socket_uid_and_wrong_owner_rejected) ... ok
+test_token_consumed_once_and_expiry_fails_closed (__main__.Routing.test_token_consumed_once_and_expiry_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.022s
+
+OK
