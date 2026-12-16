@@ -110,10 +110,12 @@ static BOOL activate(freerdp_peer *peer) {
     rdpRedirection *r=redirection_new(); if(!r) return FALSE;
     BYTE password[130]={0};
     for(size_t i=0;i<64;i++) password[2*i]=(BYTE)ctx->credential[i];
+    // FreeRDP adds "Cookie: msts=" and CRLF itself. Supply only the opaque
+    // 32-byte route validated in post_connect(), not a second cookie wrapper.
     BOOL ok=redirection_set_flags(r,LB_LOAD_BALANCE_INFO|LB_PASSWORD|LB_USERNAME)
         && redirection_set_string_option(r,LB_USERNAME,freerdp_settings_get_string(peer->context->settings,FreeRDP_Username))
         && redirection_set_byte_option(r,LB_PASSWORD,password,sizeof(password))
-        && redirection_set_byte_option(r,LB_LOAD_BALANCE_INFO,(const BYTE*)ctx->route,strlen(ctx->route))
+        && redirection_set_byte_option(r,LB_LOAD_BALANCE_INFO,(const BYTE*)ctx->route+13,32)
         && peer->SendServerRedirection(peer,r);
     redirection_free(r); explicit_bzero(password,sizeof(password));
     explicit_bzero(ctx->credential,sizeof(ctx->credential)); ctx->redirected=ok;
