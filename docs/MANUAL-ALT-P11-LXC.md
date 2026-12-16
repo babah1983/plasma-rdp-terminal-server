@@ -1,0 +1,593 @@
+# Ручной стенд: ALT p11 → непривилегированный LXC → два Plasma RDP
+
+Это самостоятельный маршрут установки **в новый пустой контейнер**. Цель —
+получить один RDP-адрес, два отдельных рабочих стола Plasma Wayland, вход
+по Linux-паролю и возврат к приложениям после обрыва. PLM не устанавливаем
+как диспетчер входа. Guacamole размещаем в этом же CT, отдельная база данных
+не нужна. Все действия установки ниже выполняются вручную; сборочные скрипты
+только готовят исходники, компилируют и создают staging.
+
+Профиль экспериментальный, для отдельной лаборатории. Проверенная платформа —
+**ALT PVE 9.1-alt, x86_64, ZFS**, стандартная карта UID/GID непривилегированного
+CT `0 → 100000`, 65536 идентификаторов. На Debian PVE с enforcing AppArmor
+эта инструкция пока не проверена. Не отключайте защиту хоста для её повторения.
+
+[Протокол повторения на чистом контейнере](MANUAL-ALT-P11-LXC-TEST-20261216.md):
+сборка из публичного commit, холодный старт, два пользователя, три обрыва.
+
+## 0. Что приготовить
+
+- Root-доступ к своему PVE и свободный CTID; остальные гости не изменяются.
+- Минимум 2 CPU, 4 ГиБ RAM, 1 ГиБ swap и 32 ГиБ диска для CT со сборочной средой.
+- Мост с DHCP, DNS и доступом в Интернет; браузер должен видеть IP контейнера.
+- На хосте нужны `bash`, `curl`, `sha256sum`, `pct`, `pvesm`, `modprobe`.
+- Выделенные тестовые учётки. Не используйте пароли от рабочих систем.
+
+Приняты три контекста: **HOST** — root в bash хоста PVE, **CT ROOT** — root
+внутри контейнера, **BUILDER** — обычный пользователь `builder` внутри CT.
+При смене контекста открывайте новую указанную оболочку. Значения переменных
+не переносятся между оболочками автоматически.
+
+Исходники закреплены на коммите
+`19d11682b8dc810727cdf99ee6378f0c519c5eee`, пакеты — на архиве p11
+**2026-12-15**. Не подменяйте их свежим `main`, Sisyphus или текущим p11 во время
+первого повторения. Для обновлений потребуется отдельная проверка совместимости.
+
+## 1. HOST: проверить ресурсы и выбрать устройства
+
+Запустите `bash` на PVE. Выберите свои значения; **20011 — пример, не резерв**:
+
+```bash
+set -e
+CTID=20011
+STORE=Digma1
+BRIDGE=vmbr0
+LAB=/var/lib/vz/kde-rdp-manual
+
+pct list
+qm list
+pvesm status
+free -m
+test ! -e /etc/pve/lxc/$CTID.conf
+test ! -e /etc/pve/qemu-server/$CTID.conf
+install -d -m700 "$LAB"
+```
+
+Если CTID занят, выберите другой. `STORE` должен существовать и иметь запас места.
+В этом профиле используем ZFS storage типа `zfspool`. При другой ФС особенности
+корневого владельца и путь к rootfs нужно проверять отдельно.
+
+```bash
+modprobe vgem
+ls -l /dev/dri /dev/udmabuf
+for node in /sys/class/drm/card* /sys/class/drm/renderD*; do
+    test -e "$node/device/driver" || continue
+    printf '%s -> %s\n' "$node" "$(readlink -f "$node/device/driver")"
+done
+```
+
+Нужны primary **и render-node одного VGEM**, а также `/dev/udmabuf`.
+Имена зависят от хоста! На нашем ALT PVE VGEM — `card0`/`renderD129`, драйвер
+`/sys/bus/faux/drivers/faux_driver`; физическая amdgpu — `card1`/`renderD128`.
+Сверяйте `readlink -f /sys/class/drm/ИМЯ/device`: оба VGEM-узла относятся
+к `/sys/devices/faux/vgem` на проверенном ядре, не PCI GPU. При отсутствии VGEM/udmabuf
+остановитесь и проверьте поддержку ядра хоста.
+
+После сверки задайте **свои** узлы:
+
+```bash
+VGEM_CARD=/dev/dri/card0
+VGEM_RENDER=/dev/dri/renderD129
+test -c "$VGEM_CARD"
+test -c "$VGEM_RENDER"
+test -c /dev/udmabuf
+```
+
+Не передавайте весь `/dev/dri`, не меняйте глобальные права устройств.
+Это доступ к выбранным интерфейсам общего ядра, а не изоляция уровня ВМ.
+После перезагрузки **хоста** снова проверьте загрузку VGEM и номера узлов до
+старта CT. Здесь CT имеет `onboot=0`; устойчивые имена/порядок загрузки устройств
+для автоматического старта всего хоста отдельно не настраиваются.
+
+## 2. HOST: получить rootfs и создать CT
+
+Официальный [каталог BaseALT](https://download.basealt.ru/pub/distributions/ALTLinux/images/p11/cloud/x86_64/).
+Нужен **systemd**, не minimal/sysvinit/другой дистрибутив.
+
+```bash
+cd "$LAB"
+curl --fail --location --output alt-p11-rootfs-systemd-x86_64.tar.xz \
+  https://download.basealt.ru/pub/distributions/ALTLinux/images/p11/cloud/x86_64/alt-p11-rootfs-systemd-x86_64.tar.xz
+echo '16c918a28806c64fd75b7b06ac4e930d24d900bc4ab478461630f9917f7ed0ad  alt-p11-rootfs-systemd-x86_64.tar.xz' | sha256sum -c -
+```
+
+Ожидается `OK`. URL может со временем указывать на новый образ: при несовпадении
+**не продолжайте с отключённой проверкой**. Нужны прежний сохранённый архив или
+обновлённая и заново проверенная инструкция. Здесь проверен SHA-256 по HTTPS;
+проверка подписи издателя GPG не заявляется. Сохраните исходный архив для повторения.
+
+```bash
+pct create "$CTID" "$LAB/alt-p11-rootfs-systemd-x86_64.tar.xz" \
+  --hostname kde-rdp-manual --ostype altlinux \
+  --unprivileged 1 --features nesting=1 \
+  --cores 2 --cpulimit 2 --cpuunits 50 --memory 4096 --swap 1024 \
+  --rootfs "$STORE:32" --onboot 0 \
+  --net0 "name=eth0,bridge=$BRIDGE,ip=dhcp,type=veth,firewall=1" \
+  --dev0 "path=$VGEM_CARD,uid=0,gid=450,mode=0660" \
+  --dev1 path=/dev/udmabuf,uid=0,gid=450,mode=0660 \
+  --dev2 "path=$VGEM_RENDER,uid=0,gid=450,mode=0660"
+pct config "$CTID"
+```
+
+Ожидается `unprivileged: 1`, только три выбранных `devN`, без `unconfined`.
+Включён только nesting; privileged/keyctl/fuse/mknod не требуются.
+
+**Особенность ALT PVE 9.1-alt/ZFS.** PVE переносит владельца staging-каталога
+на rootfs при старте. Для этого **остановленного нового CT со стандартной картой**
+проверьте реальный путь и задайте владельца только двум корневым каталогам:
+
+```bash
+ROOTVOL=$(pct config "$CTID" | sed -n 's/^rootfs: \([^,]*\).*/\1/p')
+ROOTPATH=$(pvesm path "$ROOTVOL")
+printf 'CT=%s volume=%s path=%s\n' "$CTID" "$ROOTVOL" "$ROOTPATH"
+stat -c '%u:%g %n' "/var/lib/lxc/$CTID/rootfs" "$ROOTPATH"
+chown 100000:100000 "/var/lib/lxc/$CTID/rootfs" "$ROOTPATH"
+pct start "$CTID"
+pct exec "$CTID" -- stat -c '%u:%g' /
+pct exec "$CTID" -- cat /proc/self/uid_map
+```
+
+Ожидается `/` **0:0 внутри CT**, карта `0 100000 65536`.
+Нет `chown -R`. Если предварительно делали `pct mount`, выполните `pct unmount`
+**до chown**: размонтирование снова меняет staging-владельца. При иной карте
+UID/GID эти числа не подходят. При `65534:65534` не начинайте установку:
+остановите только свой CT, исправьте два каталога и повторите старт.
+
+## 3. CT ROOT: сеть и закреплённые репозитории
+
+В HOST:
+
+```bash
+pct enter "$CTID"
+bash
+```
+
+Дальше внутри CT:
+
+```bash
+set -e
+systemctl start systemd-networkd-wait-online.service
+ip -4 -brief address
+getent hosts ftp.altlinux.org
+install -d -m700 /root/kde-lxc-tmp
+export TMPDIR=/root/kde-lxc-tmp
+```
+
+Должен появиться IP на `eth0`, а не только `lo`. `TMPDIR` обязателен до первого
+APT: в этом rootfs иначе alternatives может попытаться писать в отсутствующий
+`/tmp/.private/root`. После нового root shell снова экспортируйте его.
+
+Только в **новом CT** замените активные источники на датированный архив.
+Первый доступ — HTTP с ключом подписи p11: CA bundle октябрьского rootfs не
+доверял текущему HTTPS зеркала при проверке. Параметры AllowUnauthenticated
+или отключение проверки TLS не используются.
+
+```bash
+mkdir /root/apt-before-manual
+cp -a /etc/apt/sources.list /etc/apt/sources.list.d /root/apt-before-manual/
+find /etc/apt/sources.list.d -name '*.list' -exec mv '{}' '{}.disabled' \;
+cat > /etc/apt/sources.list <<'APT'
+rpm [p11] http://ftp.altlinux.org/pub/distributions/archive/p11/date/2026/12/15 x86_64 classic
+rpm [p11] http://ftp.altlinux.org/pub/distributions/archive/p11/date/2026/12/15 noarch classic
+APT
+apt-get update
+apt-get install -y git ca-certificates
+sed -i 's@http://ftp.altlinux.org/@https://ftp.altlinux.org/@' /etc/apt/sources.list
+apt-get update
+useradd -m -s /bin/bash builder
+su - builder
+```
+
+В полных версиях пакетов может встретиться `sisyphus+...`: это происхождение
+сборки, включённой в p11, а не дополнительный активный репозиторий. В этом CT
+активны только две строки датированного архива p11.
+
+## 4. BUILDER: получить точную версию проекта
+
+```bash
+git clone https://github.com/babah1983/plasma-rdp-terminal-server.git
+cd plasma-rdp-terminal-server
+git checkout 19d11682b8dc810727cdf99ee6378f0c519c5eee
+git rev-parse HEAD
+exit
+```
+
+Состояние detached HEAD здесь нормально. `exit` возвращает в CT ROOT.
+
+## 5. CT ROOT: установить зависимости
+
+```bash
+export TMPDIR=/root/kde-lxc-tmp
+cd /home/builder/plasma-rdp-terminal-server
+apt-get install -y $(cat scripts/alt-build-deps.txt) \
+  plasma-workspace plasma-desktop kde6-runtime pipewire wireplumber \
+  plasma6-libkscreen-utils plasma6-integration openssl acl kate konsole nano \
+  plasma6-libksysguard-devel kf6-knotifications-devel libcairo-devel \
+  autoconf automake libtool libssl-devel libjpeg-devel libpng-devel libuuid-devel \
+  guacd libguac-client-rdp guacamole-client tomcat java-17-openjdk-headless
+apt-get check
+rpm -q plasma-workspace kwin qt6-base-common libfreerdp3 guacd guacamole-client
+getent group 450 || true
+```
+
+В этой чистой системе GID 450 должен быть свободен. Если занят другой группой,
+не переименовывайте её: выберите свободный GID и согласованно поменяйте три
+`devN` в **остановленном своём CT** и `groupadd` ниже.
+`kde6-runtime` обязателен: он добавляет Breeze, imageformats, Qt Wayland-плагины
+и другие desktop-компоненты. Без него первый вход дал чёрный фон и неполный
+интерфейс. `plasma6-integration` нужен для Qt Quick/KDE-диалогов;
+одних devel-пакетов мало. Устанавливайте runtime **до первого входа**.
+`freerdp3`/`xfreerdp3` из списка нужны и для CMake-импортов WinPR.
+
+Не запускайте графический display manager. Для этого чистого профиля:
+
+```bash
+systemctl set-default multi-user.target
+systemctl disable --now prefdm.service
+systemctl mask --now prefdm.service upower.service sys-kernel-debug.mount sys-kernel-config.mount
+systemctl stop guacd tomcat
+su - builder
+```
+
+UPower в CT без батареи не нужен этому desktop-сценарию. Его D-Bus-активация
+в проверенном LXC давала задержку и ошибку PrivateUsers. Polkit остаётся штатным;
+общих правил «разрешить всё» и прав sudo для desktop-пользователей нет.
+ALT использует `prefdm` как wrapper диспетчера входа: одного отключения alias
+`display-manager` оказалось недостаточно. Debugfs/configfs внутри этого CT
+не нужны; вместо выдачи дополнительных привилегий отключены только их mount units.
+
+## 6. BUILDER: собрать и проверить
+
+```bash
+cd ~/plasma-rdp-terminal-server
+install -d -m700 "$HOME/.cache/plasma-rdp-build-tmp"
+export TMPDIR="$HOME/.cache/plasma-rdp-build-tmp"
+export LANG=C.UTF-8
+python3 scripts/prepare.py --output build/direct-sources
+PLASMA_RDP_DIRECT_SESSION=1 JOBS=2 \
+  bash scripts/build-kde.sh "$PWD/build/direct-sources"
+bash scripts/check-regressions.sh "$PWD/build/direct-sources"
+PLASMA_RDP_DIRECT_SESSION=1 \
+  bash scripts/stage-kde.sh "$PWD/build/direct-sources" "$PWD/build/direct-stage"
+bash scripts/build-broker.sh
+python3 tests/broker-routing.py
+c++ -std=c++17 -O2 -Wall -Wextra -Ibuild/direct-sources/krdp-6.7.4/src \
+  tests/broker-peer-uid.cpp -o build/broker/broker-peer-uid
+bash scripts/build-alt-memory-notifier.sh
+c++ -std=c++17 tests/alt-memory-snapshot.cpp -o build/tests/alt-memory-snapshot
+build/tests/alt-memory-snapshot
+JOBS=2 bash scripts/build-guacamole.sh "$PWD/build/direct-sources" "$PWD/build/guacamole-stage"
+exit
+```
+
+Не игнорируйте ошибку этапа и не переходите к установке. `prepare.py` сверяет
+исходники и применяет патчи, `build-kde.sh` собирает KRdp/KPipeWire без PLM,
+`stage-kde.sh` складывает runtime в `build/direct-stage`. `build-guacamole.sh`
+собирает daemon, libguac и RDP-plugin в `build/guacamole-stage`, без установки
+в живую систему. Регрессии проверяют
+реальный Progressive codec, время жизни объектов, потоки и координаты ввода.
+В codec-тесте ожидается отрицательная проверка старого пути; весь скрипт
+при успешном прогоне завершается с кодом 0. Сборочные каталоги должны быть новыми.
+Повторять `build-kde.sh` после устранения ошибки можно в том же дереве;
+`prepare.py` и `stage-kde.sh` требуют нового выходного каталога.
+
+## 7. CT ROOT: установить runtime и брокер
+
+```bash
+set -e
+cd /home/builder/plasma-rdp-terminal-server
+build/broker/broker-peer-uid
+cp -a --no-preserve=ownership build/direct-stage/opt/. /opt/
+cp -a --no-preserve=ownership build/guacamole-stage/opt/. /opt/
+groupadd -g450 plasma-rdp-render
+install -Dm755 runtime/lxc/start-direct-session.sh /usr/local/libexec/plasma-rdp-direct-session
+install -Dm755 runtime/lxc/start-direct-server.sh /usr/local/libexec/plasma-rdp-direct-server
+install -Dm644 runtime/lxc/plasma-rdp-direct.service /etc/systemd/user/plasma-rdp-direct.service
+install -Dm644 runtime/lxc/plasma-rdp-session@.service /etc/systemd/system/plasma-rdp-session@.service
+install -Dm644 runtime/lxc/plasma-rdp.pam.alt /etc/pam.d/plasma-rdp
+install -Dm644 runtime/lxc/plasma-rdp-direct.tmpfiles /etc/tmpfiles.d/plasma-rdp-direct.conf
+install -Dm644 runtime/krdp-display.desktop /usr/share/applications/org.kde.krdpserver.desktop
+systemd-tmpfiles --create /etc/tmpfiles.d/plasma-rdp-direct.conf
+systemctl --global enable pipewire.socket wireplumber.service
+install -d /usr/local/libexec/plasma-rdp-broker /usr/local/share/plasma-rdp-broker
+install -m755 build/broker/plasma-rdp-auth-front /usr/local/libexec/plasma-rdp-auth-front
+install -m644 runtime/broker/broker.py /usr/local/libexec/plasma-rdp-broker/broker.py
+install -m644 runtime/dispatcher.py /usr/local/libexec/plasma-rdp-broker/rdp_transport.py
+install -m755 runtime/broker/user-setup.sh /usr/local/libexec/plasma-rdp-user-setup
+install -m755 runtime/broker/enroll-user.sh /usr/local/libexec/plasma-rdp-enroll-user
+install -m644 runtime/user-kwin.conf /usr/local/share/plasma-rdp-broker/user-kwin.conf
+install -m644 runtime/broker/plasma-rdp-auth.service /etc/systemd/system/
+install -m644 runtime/broker/plasma-rdp-broker.service /etc/systemd/system/
+```
+
+Исправление уведомления памяти ALT ставится **до запуска рабочих столов**:
+
+```bash
+test "$(rpm -q --qf '%{VERSION}-%{RELEASE}' plasma-workspace)" = 6.7.6-alt1
+install -d -m700 /root/plasma-rdp-before
+cp -a /usr/lib64/qt6/plugins/kf6/kded/freememorynotifier.so /root/plasma-rdp-before/
+install -m755 build/alt-memory-notifier/build/bin/freememorynotifier.so \
+  /usr/lib64/qt6/plugins/kf6/kded/freememorynotifier.so
+```
+
+Уведомления не выключаем: модуль получает MemTotal/MemAvailable из согласованного
+представления `/proc/meminfo` контейнера. RPM-обновление может заменить файл;
+для другой Plasma сначала нужна сверка исходников и повторная сборка.
+
+## 8. CT ROOT: адрес, сертификат, два Linux-пользователя
+
+Укажите **IP своего CT из шага 3**, закрепите DHCP lease на DHCP-сервере, если
+адрес может меняться. Пример ниже обязательно заменить:
+
+```bash
+RDP_ADDRESS=192.168.1.73
+install -d -m700 /etc/plasma-rdp-broker
+umask 077
+openssl req -x509 -newkey rsa:2048 -nodes -days 7 \
+  -subj /CN=plasma-rdp-manual-lab -addext "subjectAltName=IP:$RDP_ADDRESS" \
+  -keyout /etc/plasma-rdp-broker/key.pem -out /etc/plasma-rdp-broker/cert.pem
+chmod 600 /etc/plasma-rdp-broker/*.pem
+install -d /etc/systemd/system/plasma-rdp-broker.service.d
+cat > /etc/systemd/system/plasma-rdp-broker.service.d/listen.conf <<CONFIG
+[Service]
+Environment=PLASMA_RDP_LISTEN_ADDRESS=$RDP_ADDRESS
+CONFIG
+useradd -m -s /bin/bash plasma-a
+useradd -m -s /bin/bash plasma-b
+passwd plasma-a
+passwd plasma-b
+/usr/local/libexec/plasma-rdp-enroll-user plasma-a plasma-b
+systemctl daemon-reload
+systemctl enable plasma-rdp-broker.service
+```
+
+Пароли вводятся интерактивно, не в командной строке. Не добавляйте пользователей
+в shadow/auth/wheel и не выдавайте ACL к `/etc/tcb`. Root frontend проверяет PAM,
+backend получает одноразовый UID-bound секрет. У каждого backend свой закрытый
+ключ; ключ frontend в home не копируется.
+
+**Не выполняйте** `enable plasma-rdp-session@plasma-a` или `@plasma-b`:
+рабочие столы запускаются брокером после успешного входа, не при загрузке.
+
+## 9. CT ROOT: собственный Guacamole
+
+Этот небольшой стенд использует штатный web-client ALT 1.5.5 и свою сборку guacd 1.6.0.
+На отдельном CT они не меняют существующий Guacamole вашей инфраструктуры.
+В сборку уже входят исправления обновления внешнего буфера, переноса GDI в
+`PostConnect` и обработки ошибки транспорта. [Происхождение backports Apache](GUACAMOLE-FREERDP33.md). Штатный guacd p11 с FreeRDP 3.33.1 аварийно завершался в
+`gdi_init()` ещё до PAM-входа: прежний вызов из `PreConnect` слишком ранний.
+Отдельная установка и `LD_PRELOAD` адаптера здесь не нужны.
+
+```bash
+cd /home/builder/plasma-rdp-terminal-server
+env LD_LIBRARY_PATH=/opt/plasma-rdp-guacamole/lib /opt/plasma-rdp-guacamole/sbin/guacd -v
+systemctl disable --now guacd.service
+systemctl mask guacd.service
+install -Dm644 runtime/lxc/plasma-rdp-guacd.service /etc/systemd/system/plasma-rdp-guacd.service
+cat > /etc/guacamole/guacamole.properties <<'PROPERTIES'
+guacd-hostname: 127.0.0.1
+guacd-port: 4822
+user-mapping: /etc/guacamole/user-mapping.xml
+PROPERTIES
+chown root:tomcat /etc/guacamole/guacamole.properties
+chmod 640 /etc/guacamole/guacamole.properties
+```
+
+Создайте `/etc/guacamole/user-mapping.xml` своим редактором. Вставьте ниже,
+замените `CHOOSE_WEB_PASSWORD`, `LINUX_PASSWORD_A`, `LINUX_PASSWORD_B`, сохраните
+файл. Первый — **отдельный пароль входа в web-интерфейс**, остальные — пароли,
+заданные через `passwd` на шаге 8. Два профиля доступны одному владельцу стенда.
+В этом лабораторном TLS/PAM-профиле пароли тестовых RDP-учёток явно заданы
+в XML; вход в web-интерфейс использует отдельный пароль владельца стенда.
+
+```bash
+nano /etc/guacamole/user-mapping.xml
+```
+
+В `nano` сохранение: `Ctrl+O`, Enter; выход: `Ctrl+X`.
+
+```xml
+<user-mapping>
+  <authorize username="lab" password="CHOOSE_WEB_PASSWORD">
+    <connection name="Plasma A">
+      <protocol>rdp</protocol>
+      <param name="hostname">192.168.1.73</param>
+      <param name="port">3389</param>
+      <param name="username">plasma-a</param>
+      <param name="password">LINUX_PASSWORD_A</param>
+      <param name="security">tls</param>
+      <param name="ignore-cert">true</param>
+      <param name="resize-method">display-update</param>
+      <param name="connection-timeout">60000</param>
+    </connection>
+    <connection name="Plasma B">
+      <protocol>rdp</protocol>
+      <param name="hostname">192.168.1.73</param>
+      <param name="port">3389</param>
+      <param name="username">plasma-b</param>
+      <param name="password">LINUX_PASSWORD_B</param>
+      <param name="security">tls</param>
+      <param name="ignore-cert">true</param>
+      <param name="resize-method">display-update</param>
+      <param name="connection-timeout">60000</param>
+    </connection>
+  </authorize>
+</user-mapping>
+```
+
+Замените оба hostname на свой IP. Все пароли в XML должны быть корректно XML-экранированы
+(`&amp;`, `&lt;`, `&quot;` для `&`, `<`, `"`); для первой пробы можно сгенерировать
+длинные случайные пароли из букв и цифр. Файл с plaintext паролями доступен
+только root и Tomcat. Это простой локальный лабораторный способ, не схема
+управления пользователями для провайдера.
+
+```bash
+chown root:tomcat /etc/guacamole/user-mapping.xml
+chmod 640 /etc/guacamole/user-mapping.xml
+systemctl daemon-reload
+systemctl enable plasma-rdp-guacd tomcat
+```
+
+APT может дополнительно установить новую Java как поставщика `java-headless`.
+Для воспроизводимого запуска Tomcat выберите явно установленную Java 17 и
+ограничьте heap. В этом LXC Java оценивала максимальный heap как 15,55 ГиБ
+при лимите CT 4 ГиБ: она видела память хоста. Для двух web-сеансов здесь задаём
+64–512 МиБ heap, сохраняя остальные штатные JAVA_OPTS:
+
+```bash
+test -x /usr/lib/jvm/jre-17-openjdk/bin/java
+cp -a /etc/tomcat/tomcat.conf /root/plasma-rdp-before/tomcat.conf
+sed -i 's@^JAVA_HOME=.*@JAVA_HOME="/usr/lib/jvm/jre-17-openjdk"@' /etc/tomcat/tomcat.conf
+sed -i 's@^JAVA_OPTS="@JAVA_OPTS="-Xms64m -Xmx512m @' /etc/tomcat/tomcat.conf
+```
+
+`ignore-cert=true` ограничен этими двумя профилями с тестовыми семидневными
+самоподписанными сертификатами. Для эксплуатации нужна проверяемая PKI для
+frontend и backend; автоматизация её выпуска здесь ещё не реализована.
+HTTP web-интерфейс используйте только в изолированной LAN/VPN, без публикации
+в Интернет. Для внешнего доступа необходим HTTPS/reverse proxy.
+
+## 10. HOST: холодный старт без автологина
+
+Выйдите из CT ROOT (`exit` из bash, затем из `pct enter`) и в прежнем HOST bash:
+
+```bash
+pct shutdown "$CTID" --timeout 60
+pct start "$CTID"
+pct exec "$CTID" -- systemctl is-system-running --wait
+pct exec "$CTID" -- bash -c 'systemctl is-active plasma-rdp-broker plasma-rdp-auth plasma-rdp-guacd tomcat'
+pct exec "$CTID" -- loginctl list-sessions
+pct exec "$CTID" -- ss -ltnp
+```
+
+`pct start` возвращает управление раньше завершения загрузки; `--wait` ждёт её.
+Ожидается `running`, все четыре службы `active`, **No sessions** до первого
+RDP-входа. `3389` слушает IP CT, `3390` и `4822` — только `127.0.0.1`;
+backend `3391/3392` ещё отсутствуют. Tomcat слушает `8080`.
+Графического рабочего стола в консоли PVE здесь не ожидается: он появляется
+в RDP-клиенте после входа пользователя.
+`pct enter` сам не создаёт графический сеанс, но дополнительные ручные логины
+по SSH/console появятся в `loginctl` — отличайте их от Plasma.
+
+При firewall разрешите TCP8080 только от своего браузера, TCP3389 — только от
+нужных RDP-клиентов. Не открывайте 3390–3410/4822 в сеть. Для Guacamole внутри
+CT нужен доступ к собственному IP:3389. Глобально firewall не выключайте.
+
+## 11. Браузер: проверить два сеанса
+
+Откройте `http://IP_КОНТЕЙНЕРА:8080/guacamole/`, войдите как `lab` с web-паролем.
+
+1. Для отрицательной проверки временно задайте неверный `password` только
+   в профиле A в XML. Войдите в web-интерфейс и откройте **Plasma A**:
+   подключение должно завершиться ошибкой, а `loginctl` не показать Plasma.
+   После ошибки нажмите **Главная**, чтобы остановить автоматические попытки.
+   Верните правильный пароль в XML, выйдите из web-интерфейса и войдите снова.
+   Подключитесь к **Plasma A**.
+2. Дождитесь Plasma, запустите Kate через KRunner (`Alt+Space`, `kate`, Enter).
+   На экране приветствия Kate нажмите **New File / Новый файл**, затем наберите
+   несохранённый текст `MANUAL-A`. Не выходите из Plasma.
+3. Во второй вкладке откройте **Plasma B**, запустите Kate, создайте новый файл
+   и наберите `MANUAL-B`. A должен остаться доступным.
+4. В каждом сеансе откройте Konsole и выполните `id -un`: имена должны отличаться.
+5. Измените размер окна браузера несколько раз в обоих сеансах. В Konsole
+   выполните `kscreen-doctor -o`: смотрите `Geometry` и режим со звёздочкой.
+   Должен меняться настоящий режим виртуального
+   выхода, а не только масштаб картинки.
+6. После каждого resize проверьте мышью попадание в меню/кнопки Kate и ввод
+   нового текста. В сборке есть [исправление геометрии указателя](INPUT-GEOMETRY.md);
+   сохранение картинки само по себе ещё не подтверждает корректный ввод.
+7. Для проверки обновления картинки выполните в Konsole
+   `while sleep 1; do date -u +%T; done`. Секунды должны обновляться во время
+   resize и после переподключений; остановка счётчика — `Ctrl+C`.
+
+Первый запуск Plasma может занять время. При ошибке не переключайте security
+на NLA и не открывайте backend-порт: сначала смотрите журналы ниже.
+
+## 12. HOST: обрыв транспорта и возврат к Kate
+
+До обрыва снимите PID, затем закройте **только транспорт** через перезапуск брокера:
+
+```bash
+pct exec "$CTID" -- pgrep -a -u plasma-a kate
+pct exec "$CTID" -- pgrep -a -u plasma-b kate
+pct exec "$CTID" -- systemctl restart plasma-rdp-broker.service
+```
+
+Оба клиента отключатся. Нажмите **Reconnect** в Guacamole. После подключения
+должны вернуться прежние Kate с текстом; повторные `pgrep` должны показать
+те же PID. Допишите `AFTER-RECONNECT-A/B`, проверьте живые секунды и новые размеры.
+Повторите 3 раза. Это не перезапуск CT/desktop/KRdp.
+
+Не открывайте несколько активных подключений **к одному Linux-пользователю**:
+разные размеры таких клиентов могут чередовать разрешение одного desktop.
+Простой reload вкладки иногда оставляет прежнее соединение guacd на время живым.
+Для штатного отключения используйте меню Guacamole `Ctrl+Alt+Shift` → Disconnect;
+для теста обрыва выше закрываются все транспорты брокера. После подключения
+проверьте, что на backend по одному установленному соединению на пользователя.
+
+«Выход» в меню Plasma завершает desktop и приложения. Переподключение после
+выхода создаёт новый сеанс. Сохранение приложений при обрыве **не означает**
+их сохранение после перезагрузки CT/хоста.
+
+## 13. Диагностика и границы результата
+
+В CT ROOT:
+
+```bash
+systemctl --failed
+systemctl status plasma-rdp-broker plasma-rdp-auth plasma-rdp-guacd tomcat --no-pager
+journalctl -b -u plasma-rdp-broker -u plasma-rdp-auth --no-pager -n100
+journalctl -b -u plasma-rdp-session@plasma-a -u plasma-rdp-session@plasma-b --no-pager -n100
+journalctl -b -u plasma-rdp-guacd -u tomcat --no-pager -n100
+ss -ltnp
+ss -tnp
+loginctl list-sessions
+id plasma-a
+id plasma-b
+```
+
+- Чёрный экран: проверьте владельца `/`, три устройства/GID, `plasma6-integration`,
+  `/tmp/.X11-unix`, отсутствие display manager и запуск именно `plasma-rdp-guacd`
+  с библиотеками из `/opt/plasma-rdp-guacamole/lib`.
+- `Connection refused`: адрес CT, DHCP, `systemctl`, firewall, режим **TLS**.
+- Low Memory: журнал KDED должен содержать `/proc/meminfo scope`; не выключайте
+  уведомления вместо проверки установленного модуля и реального MemAvailable.
+- Не публикуйте сырые home, XML-пароли, закрытые ключи, токены и журналы
+  аутентификации. Для issue достаточно версий, шага ошибки и очищенного фрагмента.
+
+Это инструкция лабораторного воспроизведения, не релиз для провайдера.
+Не проверены массовая нагрузка, MFA/LDAP/смена истёкшего пароля, полноценная PKI,
+работа под enforcing AppArmor Debian PVE. В logind остаётся `Remote=no`.
+Передача clipboard в прямом PlasmaScreencast backend пока не реализована;
+аудио, печать и перенаправление устройств не входят в эту приёмку.
+Изменение захвата без restart относится к Progressive/Guacamole; H.264 имеет
+другой путь. Часовой тест прежней сборки не является часовым тестом этой установки.
+
+## 14. Остановить или удалить только свой стенд
+
+Сохраните нужные документы. Для паузы в HOST достаточно:
+
+```bash
+pct shutdown "$CTID" --timeout 60
+```
+
+Автозапуск CT выключен. Для полного удаления сначала ещё раз сверяйте **свой**
+CTID/hostname/rootfs через `pct config "$CTID"`, затем:
+
+```bash
+pct destroy "$CTID"
+```
+
+Это безвозвратно удаляет диск выбранного CT, включая документы/пароли/сборки.
+Не выгружайте VGEM и не меняйте устройства хоста: их могут использовать другие CT.
+Rootfs-архив и эту закреплённую инструкцию полезно оставить для следующей пробы.

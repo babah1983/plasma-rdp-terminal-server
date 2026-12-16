@@ -1,13 +1,17 @@
 # Plasma RDP Terminal Server — experimental lab
 
-An experimental KDE Plasma terminal-server prototype: one RDP endpoint,
-Plasma Login Manager authentication, separate persistent Wayland sessions,
-reconnection to running applications, and dynamic display resolution.
+An experimental KDE Plasma RDP terminal-server lab: one endpoint, persistent
+Wayland sessions and dynamic resolution. Two profiles are available: a VM with
+Plasma Login Manager, and an unprivileged ALT LXC with an on-demand PAM broker.
 
-Экспериментальный сервер сеансов KDE Plasma: один RDP-адрес, вход через
-Plasma Login Manager без автологина, отдельные Wayland-сеансы и возврат к
-открытым приложениям после обрыва. Это исследовательский стенд, пока не готовое
-решение для эксплуатации в сети.
+**Начать лабораторию ALT p11 LXC с нуля:** [единая ручная инструкция](docs/MANUAL-ALT-P11-LXC.md).
+[Проверка инструкции на чистом CT](docs/MANUAL-ALT-P11-LXC-TEST-20261216.md).
+Она включает создание CT, зависимости, сборку, Guacamole и два отдельных сеанса
+без PLM и автологина. Исходники и архив пакетов закреплены по версии.
+
+Экспериментальный сервер сеансов KDE Plasma: один RDP-адрес, отдельные
+Wayland-сеансы и возврат к открытым приложениям после обрыва. Это
+исследовательский стенд, пока не готовое решение для эксплуатации в сети.
 
 ## Основа и авторство / Upstream and authorship
 
@@ -23,6 +27,7 @@ Plasma Login Manager без автологина, отдельные Wayland-с�
 ([babah1983](https://github.com/babah1983)).** Владимир сформулировал требования,
 предоставил стенд и участвовал в клиентских испытаниях. Код сгенерирован и
 изменён AI-ассистентом; независимая проверка человеком не заявляется.
+Официальные backports Apache сохраняют собственное авторство, указанное в NOTICE.
 
 The integration and modifications in this repository were implemented by
 ChatGPT/Codex (OpenAI), at Vladimir Guriev's request. Upstream KDE, GNOME,
@@ -42,8 +47,14 @@ independent experiment, not an official KDE or OpenAI product.
 - Работа с PipeWire из потока владельца, полный первый Progressive-кадр,
   сохранение кадра при backpressure и отбрасывание старых поколений захвата.
 - Исправление инвалидации заменяемого внешнего буфера Guacamole/libguac.
+- [Backports Apache для совместимости Guacamole 1.6.0 с FreeRDP 3.33.1](docs/GUACAMOLE-FREERDP33.md).
+- [Исправление координат мыши при resize постоянного захвата](docs/INPUT-GEOMETRY.md), с проверкой реально полученных Qt координат.
 
 Дополнительный профиль: [многопользовательский брокер ALT LXC без PLM](docs/LXC-BROKER.md).
+**Для новой лаборатории с нуля:** [единая ручная инструкция ALT p11 LXC + Guacamole](docs/MANUAL-ALT-P11-LXC.md).
+Она включает создание CT, закреплённые источники пакетов и кода, сборку,
+установку, два пользователя и проверку переподключений. Отдельный сервер Guacamole
+или готовая сборочная среда не требуются.
 Проверены PAM-вход через один RDP-адрес, запуск двух отдельных Plasma по первому
 подключению, возврат к Kate и выход пользователя через Guacamole.
 [Базовая подготовка LXC](docs/LXC-ALT.md) · [Результаты](docs/LXC-BROKER-TEST-20261216.md) ·
@@ -52,7 +63,9 @@ independent experiment, not an official KDE or OpenAI product.
 
 ## Сборка и проверка
 
-**ALT Linux:** [пошаговая подготовка среды и сборка](docs/ALT-BUILD.md).
+**Полный ALT p11 LXC стенд:** [ручная установка от rootfs до двух сеансов](docs/MANUAL-ALT-P11-LXC.md).
+
+**Отдельная сборка на ALT Linux:** [подготовка среды и сборка](docs/ALT-BUILD.md).
 Команды Debian ниже для ALT не подходят; названия development-пакетов отличаются.
 
 [Инструкция для Debian sid](docs/BUILD.md) · [Архитектура и ограничения](docs/ARCHITECTURE.md)
@@ -74,7 +87,7 @@ bash scripts/check-regressions.sh
 готовый набор файлов для проверки перед установкой. Зависимости и применение
 конфигурации описаны в инструкции; команды выше не устанавливают зависимости.
 
-## Состояние
+## Состояние основного профиля с PLM
 
 Испытано в отдельной ARM64 ВМ UTM на Debian sid. Проверены Windows App и
 Guacamole. Последний отдельный часовой прогон: два одновременных сеанса,

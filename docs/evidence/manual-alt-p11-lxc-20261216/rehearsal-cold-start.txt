@@ -1,0 +1,15 @@
+running
+active
+active
+active
+active
+SESSION UID USER SEAT LEADER CLASS TTY IDLE SINCE
+No sessions.
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+LISTEN 0      16         127.0.0.1:3390      0.0.0.0:*    users:(("plasma-rdp-auth",pid=112,fd=3))
+LISTEN 0      100     192.168.1.75:3389      0.0.0.0:*    users:(("python3",pid=178,fd=8))
+LISTEN 0      5          127.0.0.1:4822      0.0.0.0:*    users:(("guacd",pid=113,fd=4))
+LISTEN 0      100                *:8080            *:*    users:(("java",pid=121,fd=47))
+Java 17 runtime: -Xms64m -Xmx512m
