@@ -385,6 +385,8 @@ printf 'CT=%s volume=%s path=%s\n' "$CTID" "$ROOTVOL" "$ROOTPATH"
 stat -c '%u:%g %n' "/var/lib/lxc/$CTID/rootfs" "$ROOTPATH"
 chown 100000:100000 "/var/lib/lxc/$CTID/rootfs" "$ROOTPATH"
 pct start "$CTID"
+# В SSH-сеансе HOST убрать переменные инициализации shell перед pct exec.
+unset ENV BASH_ENV
 pct exec "$CTID" -- stat -c '%u:%g' /
 pct exec "$CTID" -- cat /proc/self/uid_map
 ```
@@ -394,6 +396,53 @@ pct exec "$CTID" -- cat /proc/self/uid_map
 **до chown**: размонтирование снова меняет staging-владельца. При иной карте
 UID/GID эти числа не подходят. При `65534:65534` не начинайте установку:
 остановите только свой CT, исправьте два каталога и повторите старт.
+
+#### Если pct exec из SSH выдаёт Insecure $ENV{ENV}
+
+Контейнер может успешно запуститься, но следующие команды `pct exec` из
+SSH-сеанса **хоста PVE** вместо вывода завершаются сообщением:
+
+```text
+Insecure $ENV{ENV} while running with -T switch at /usr/share/perl5/PVE/CLI/pct.pm line 246.
+```
+
+Это блокировка запуска дочернего процесса проверкой безопасности Perl из-за
+унаследованной переменной `ENV`; аналогичная проверка касается `BASH_ENV`.
+Номер строки зависит от версии PVE. На проверенном ALT PVE ошибка воспроизведена
+для `pct exec` с заданной `ENV`; после очистки `ENV/BASH_ENV` вызов проходит.
+Она сама по себе не означает ошибку запуска CT или неверную карту UID.
+
+В **той же HOST Shell, откуда выполняете pct**, запустите:
+
+```bash
+unset ENV BASH_ENV
+pct exec "$CTID" -- stat -c '%u:%g' /
+pct exec "$CTID" -- cat /proc/self/uid_map
+```
+
+`unset` действует только в текущем shell и для его последующих дочерних
+процессов, не меняет настройки контейнера или системные файлы. После открытия
+нового SSH-сеанса очистка может снова понадобиться. Альтернатива без изменения
+окружения текущего shell — убрать переменные только для конкретного вызова:
+
+```bash
+env -u ENV -u BASH_ENV pct exec "$CTID" -- stat -c '%u:%g' /
+env -u ENV -u BASH_ENV pct exec "$CTID" -- cat /proc/self/uid_map
+```
+
+Если эти две проверки уже выполнены **внутри CT** от root через Console или
+SSH самого контейнера, результаты равнозначны:
+
+```bash
+stat -c '%u:%g' /
+cat /proc/self/uid_map
+```
+
+Ожидаются соответственно `0:0` и строка `0 100000 65536` (пробелы могут
+отличаться). При этих результатах проверка завершена, переходите к разделу 3;
+перезапускать CT или повторять `chown` из-за сообщения об `ENV` не нужно.
+Не отключайте `-T` и не редактируйте `pct.pm`. Механизм описан в
+[справке Perl по безопасности](https://perldoc.perl.org/perlsec#Cleaning-Up-Your-Path).
 
 ## 3. CT ROOT: сеть и закреплённые репозитории
 
