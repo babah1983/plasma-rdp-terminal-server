@@ -1,0 +1,104 @@
+{
+  "plasma-a": {
+    "samples": 360,
+    "first_utc": "2026-12-16T14:50:43.838479+00:00",
+    "last_utc": "2026-12-16T15:50:43.836838+00:00",
+    "last_elapsed_s": 3600.0,
+    "max_sample_gap_s": 10.040000000000418,
+    "pids": {
+      "pid": [
+        "7155"
+      ],
+      "kate_pid": [
+        "992"
+      ],
+      "kwin_pid": [
+        "393"
+      ]
+    },
+    "max_threads": 24,
+    "max_fds": 69,
+    "max_swap_mib": 0.0,
+    "rss_mib": {
+      "first": 129.26953125,
+      "last": 133.140625,
+      "max": 156.0859375,
+      "warm_15_to_18_min_median": 131.90234375,
+      "final_55_to_60_min_median": 133.1328125,
+      "median_delta": 1.23046875,
+      "last_10_min_ols_mib_per_min": 0.00857126136494619
+    },
+    "pss_mib": {
+      "first": 78.88671875,
+      "last": 80.7099609375,
+      "max": 100.916015625,
+      "warm_15_to_18_min_median": 79.466796875,
+      "final_55_to_60_min_median": 80.7021484375,
+      "median_delta": 1.2353515625,
+      "last_10_min_ols_mib_per_min": 0.008625165490152869
+    },
+    "private_dirty_mib": {
+      "first": 69.22265625,
+      "last": 70.35546875,
+      "max": 90.51171875,
+      "warm_15_to_18_min_median": 69.1015625,
+      "final_55_to_60_min_median": 70.34765625,
+      "median_delta": 1.24609375,
+      "last_10_min_ols_mib_per_min": 0.00857126136494619
+    }
+  },
+  "plasma-b": {
+    "samples": 360,
+    "first_utc": "2026-12-16T14:50:43.858061+00:00",
+    "last_utc": "2026-12-16T15:50:43.854875+00:00",
+    "last_elapsed_s": 3600.0,
+    "max_sample_gap_s": 10.040000000000418,
+    "pids": {
+      "pid": [
+        "6847"
+      ],
+      "kate_pid": [
+        "1002"
+      ],
+      "kwin_pid": [
+        "411"
+      ]
+    },
+    "max_threads": 24,
+    "max_fds": 69,
+    "max_swap_mib": 0.0,
+    "rss_mib": {
+      "first": 129.84765625,
+      "last": 132.953125,
+      "max": 153.25390625,
+      "warm_15_to_18_min_median": 132.2109375,
+      "final_55_to_60_min_median": 132.94921875,
+      "median_delta": 0.73828125,
+      "last_10_min_ols_mib_per_min": -0.09934303980366337
+    },
+    "pss_mib": {
+      "first": 79.3427734375,
+      "last": 80.16015625,
+      "max": 99.9677734375,
+      "warm_15_to_18_min_median": 79.7255859375,
+      "final_55_to_60_min_median": 80.15625,
+      "median_delta": 0.4306640625,
+      "last_10_min_ols_mib_per_min": -0.04805690229346235
+    },
+    "private_dirty_mib": {
+      "first": 69.36328125,
+      "last": 69.41796875,
+      "max": 89.37890625,
+      "warm_15_to_18_min_median": 69.30078125,
+      "final_55_to_60_min_median": 69.4140625,
+      "median_delta": 0.11328125,
+      "last_10_min_ols_mib_per_min": 0.0033655629646362492
+    }
+  },
+  "collector_error_lines": 0,
+  "common_transport_cuts": 6,
+  "individual_b_disconnects": 1,
+  "client_transport_interruptions": 13,
+  "comparison_geometry": "752x916 for both users",
+  "capture_load": "Konsole watch -n 1 date -u in each Plasma session"
+}

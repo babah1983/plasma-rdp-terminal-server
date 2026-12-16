@@ -10,6 +10,7 @@ Plasma Login Manager, and an unprivileged ALT LXC with an on-demand PAM broker.
 без PLM и автологина. Исходники и архив пакетов закреплены по версии.
 Проверены Guacamole и прямой Windows App: [исправление сертификатов и тест
 двух сеансов Windows App](docs/WINDOWS-APP-LXC-20261216.md).
+[Полный час в Windows App: 13 возвратов, resize и память](docs/WINDOWS-APP-HOUR-20261216.md).
 
 Экспериментальный сервер сеансов KDE Plasma: один RDP-адрес, отдельные
 Wayland-сеансы и возврат к открытым приложениям после обрыва. Это
