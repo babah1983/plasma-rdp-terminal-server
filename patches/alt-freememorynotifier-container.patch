@@ -1,0 +1,102 @@
+--- a/freememorynotifier.cpp
++++ b/freememorynotifier.cpp
+@@ -17,7 +17,8 @@
+ 
+ #include "defaults.h"
+ #include "freememorynotifier.h"
+-#include <sys/sysinfo.h>
++#include "memorysnapshot.h"
++#include <sstream>
+ 
+ /* for getuid() */
+ #include <unistd.h>
+@@ -46,6 +47,7 @@
+     , m_notification(nullptr)
+     , m_timer(new QTimer(this))
+     , m_lastAvail(-1)
++    , m_process(nullptr)
+     , m_processes(new KSysGuard::Processes())
+     , m_oomdNotification(nullptr)
+ {
+@@ -155,63 +157,30 @@
+ 
+     updateMenu();
+ 
+-    quint64 freeram, buffers, totalram, cached = 0;
+-    quint64 freeswap = 0, totalswap = 0;
+-    quint64 total, free;
+-
+-    struct sysinfo info;
+-
+-    sysinfo(&info);       /* Get Information from system... */
+-
+-    /*
+-     * The sysinfo.mem_unit member variable is not available in older 2.4 kernels.
+-     * If you have troubles compiling this code, set mem_unit to "1".
+-     */
+-
+-    const int mem_unit = info.mem_unit;
+-
+-    totalram = (quint64)(info.totalram)  * mem_unit; // total physical memory (without swaps)
+-    freeram  = (quint64)(info.freeram)   * mem_unit; // total free physical memory (without swaps)
+-    buffers  = (quint64)(info.bufferram) * mem_unit; // total disk buffer memory (without swaps)
+-
++    // Keep all fields in the same /proc view: LXC virtualizes meminfo,
++    // whereas sysinfo() still reports the host. MemAvailable includes caches.
+     QFile file(QStringLiteral("/proc/meminfo"));
+-    if (file.open(QIODevice::ReadOnly)) {
+-        char buf[512];
+-        while (file.readLine(buf, sizeof(buf) - 1) > 0) {
+-            if (strncmp(buf,"Cached:",7)==0) {
+-                unsigned long v;
+-                v = strtoul(&buf[7],NULL,10);
+-                cached = (quint64)(v) * 1024; // Cached memory in RAM
+-                break;
+-            }
+-        }
+-
+-        file.close();
+-    }
+-
+-    // convert everything to MiB
+-    cached /= 1024 * 1024;
+-    buffers /= 1024 * 1024;
+-
+-    if (m_swapIncluded) {
+-        totalswap = (quint64)(info.totalswap) * mem_unit; // total physical memory (swap only)
+-        freeswap  = (quint64)(info.freeswap)  * mem_unit; // total free physical memory (swap only)
+-
+-        total = (totalram + totalswap) / (1024 * 1024); // to MiB
+-        free = (freeram + freeswap) / (1024 * 1024); // to MiB
+-    } else {
+-        total = totalram / (1024 * 1024); // to MiB
+-        free = freeram / (1024 * 1024); // to MiB
+-    }
+-
+-    qint64 limit = (total * m_threshold) / 100;
+-    qint64 avail = free + cached + buffers;
++    if (!file.open(QIODevice::ReadOnly))
++        return;
++    std::istringstream input(file.readAll().toStdString());
++    const auto snapshot = PlasmaRdp::readMemorySnapshot(input, m_swapIncluded);
++    if (!snapshot)
++        return; // Unknown is not low memory; never fall back to host totals.
++    static bool loggedScope = false;
++    if (!loggedScope) {
++        qInfo() << "Free Memory Notifier: /proc/meminfo scope, totalKiB=" << snapshot->totalKiB
++                << "availableKiB=" << snapshot->availableKiB;
++        loggedScope = true;
++    }
++    const quint64 total = snapshot->totalKiB;
++    const quint64 avail = snapshot->availableKiB;
++    const quint64 limit = (total / 100) * m_threshold;
+     bool warn = false;
+ 
+     if (avail < limit) {
+         createNotification();
+         int availpct = int(100 * avail / total);
+-        qDebug() << QStringLiteral("Free Memory Notifier: available: %1 MiB (%2 %)").arg(avail).arg(availpct);
++        qDebug() << QStringLiteral("Free Memory Notifier: available: %1 MiB (%2 %)").arg(avail / 1024).arg(availpct);
+         // avail memory dropped under a limit
+         if (m_lastAvail < 0 || avail < m_lastAvail / 2) { // always warn the first time or when available dropped to a half of previous one, warn again
+             m_lastAvail = avail;

@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Description": "Warns when running out of memory",
+        "Description[ru]": "Предупреждает о нехватке памяти",
+        "Name": "Free Memory Notifier",
+        "Name[ru]": "Слежение за памятью",
+        "ServiceTypes": [
+            "KDEDModule"
+        ]
+    },
+    "X-KDE-DBus-ModuleName": "freememorynotifier",
+    "X-KDE-Kded-autoload": true
+}

@@ -1,0 +1,6 @@
+# Code generation options for kconfig_compiler
+File=freememorynotifier.kcfg
+ClassName=FreeMemoryNotifierSettings
+Singleton=true
+Mutators=minimumSpace,enableNotification,swapIncluded
+# will create the necessary code for setting those variables

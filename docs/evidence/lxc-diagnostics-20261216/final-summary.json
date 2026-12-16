@@ -1,0 +1,26 @@
+{
+  "start_utc": "2026-12-16T05:56:53Z",
+  "settled_start_utc": "2026-12-16T06:01:15Z",
+  "end_utc": "2026-12-16T06:08:18.740004+00:00",
+  "whole_window": {
+    "pipewire_invalid_memory_type_4": 0,
+    "krdp_target_not_found": 0,
+    "resize_events": {
+      "27226": 9,
+      "27365": 209
+    }
+  },
+  "one_connection_per_user_window": {
+    "pipewire_invalid_memory_type_4": 0,
+    "krdp_target_not_found": 0,
+    "resize_events": {
+      "27226": 3,
+      "27365": 6
+    }
+  },
+  "notifier_false_warning_messages": 0,
+  "notifier_scope_lines": [
+    "Free Memory Notifier: /proc/meminfo scope, totalKiB= 4194304 availableKiB= 2295726",
+    "Free Memory Notifier: /proc/meminfo scope, totalKiB= 4194304 availableKiB= 2283726"
+  ]
+}

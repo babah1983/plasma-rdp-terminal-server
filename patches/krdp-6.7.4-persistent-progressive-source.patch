@@ -1,0 +1,48 @@
+--- a/server/SessionController.cpp
++++ b/server/SessionController.cpp
+@@ -199,10 +199,15 @@
+                 const auto actualSize = output->currentMode()->size();
+                 if (actualSize == size) {
+                     qInfo() << "KRdp: applied virtual output mode" << size;
+-                    // KPipeWire 6.7 configures its encoder only on the first PipeWire format.
+-                    m_sessionStarted = false;
+-                    connection->videoStream()->setStreamingEnabled(false);
+-                    session->start();
++                    // Progressive follows PipeWire format changes directly. Keep its
++                    // producer node alive: closing it during allocation races with
++                    // KWin's pending add_buffer and leaves skeleton data type 1<<MemFd.
++                    // KPipeWire 6.7's H.264 encoder still needs the legacy restart.
++                    if (connection->videoStream()->requiresSourceRestartOnResize()) {
++                        m_sessionStarted = false;
++                        connection->videoStream()->setStreamingEnabled(false);
++                        session->start();
++                    }
+                 } else {
+                     qWarning() << "KRdp: virtual output remained at" << actualSize << "after requesting" << size;
+                 }
+--- a/src/VideoStream.h
++++ b/src/VideoStream.h
+@@ -86,6 +86,9 @@
+     void setVideoQuality(quint8 quality);
+     void setPipeWireSource(quint32 nodeId, int fd = -1);
+ 
++    // Progressive follows format changes; the 6.7 H.264 path needs a new source.
++    bool requiresSourceRestartOnResize() const;
++
+     bool openChannel();
+ 
+ private:
+--- a/src/VideoStream.cpp
++++ b/src/VideoStream.cpp
+@@ -233,6 +233,11 @@
+     d->session = session;
+ }
+ 
++bool VideoStream::requiresSourceRestartOnResize() const
++{
++    return d->activeEncodingMode != EncodingMode::Progressive;
++}
++
+ void VideoStream::setActiveEncodingMode(EncodingMode mode)
+ {
+     if (d->activeEncodingMode == mode) {

@@ -5,9 +5,14 @@
 | KRdp | 6.7.4 | https://invent.kde.org/plasma/krdp | RDP transport, graphics, input, redirection |
 | Plasma Login Manager | 6.7.4 | https://invent.kde.org/plasma/plasma-login-manager | PAM login and persistent user sessions |
 | KPipeWire | 6.7.4 | https://invent.kde.org/plasma/kpipewire | Capture and software encoding |
+| ALT Free Memory Notifier | plasma-workspace 6.7.6-alt1 | https://git.altlinux.org/gears/p/plasma-workspace.git | Container-visible memory accounting |
 | Apache Guacamole Server | 1.6.0 | https://github.com/apache/guacamole-server | Optional browser gateway/display fix |
 
-`upstream/` содержит неизменённые содержательные файлы официальных source-архивов.
+`upstream/` содержит неизменённые содержательные файлы официальных source-архивов
+и отдельно зафиксированный исходный модуль ALT из gear-репозитория.
+Для `alt-freememorynotifier` commit указан в его `ORIGIN.md`, отдельный manifest —
+`runtime/alt-freememorynotifier/upstream.sha256`; сборка выполняется
+`scripts/build-alt-memory-notifier.sh`. Остальные компоненты:
 Список архивов и их SHA-256 — `upstream-sources.json`, контрольные суммы каждого
 включённого файла — `upstream-files.sha256`.
 `upstream-links.json` фиксирует цели включённых символических ссылок.
@@ -40,8 +45,11 @@
   и `NOTICE` сохранены в `upstream/guacamole-server-1.6.0/`.
 - Локальные изменения файлов upstream распространяются на условиях соответствующих
   изменяемых файлов. Лицензия корня не перелицензирует их.
-- Только новый самостоятельный код в `runtime/`, `scripts/`, `tests/` и новая
-  документация этого репозитория распространяются по MIT из корня.
+- ALT `freememorynotifier`, его исправления, `runtime/alt-freememorynotifier/`
+  и `tests/alt-memory-snapshot.cpp` — GPL-2.0-or-later; заголовки и `COPYING` сохранены.
+- Остальной новый самостоятельный код в `runtime/`, `scripts/`, `tests/` и новая
+  документация этого репозитория распространяются по MIT из корня, если явный
+  SPDX-заголовок файла не задаёт другую лицензию.
 
 Патчи могут затрагивать файлы с разными лицензиями; смотрите соответствующие
 оригинальные файлы в `upstream/`, а не только расширение `.patch`.

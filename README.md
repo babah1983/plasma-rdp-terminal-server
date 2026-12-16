@@ -47,7 +47,8 @@ independent experiment, not an official KDE or OpenAI product.
 Проверены PAM-вход через один RDP-адрес, запуск двух отдельных Plasma по первому
 подключению, возврат к Kate и выход пользователя через Guacamole.
 [Базовая подготовка LXC](docs/LXC-ALT.md) · [Результаты](docs/LXC-BROKER-TEST-20261216.md) ·
-[Часовой тест двух сеансов: обрывы, resize и память](docs/LXC-BROKER-HOUR-20261216.md).
+[Часовой тест двух сеансов: обрывы, resize и память](docs/LXC-BROKER-HOUR-20261216.md) ·
+[Исправления Low Memory и PipeWire для ALT](docs/LXC-DIAGNOSTICS-20261216.md).
 
 ## Сборка и проверка
 
