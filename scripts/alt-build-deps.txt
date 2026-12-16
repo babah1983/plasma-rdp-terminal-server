@@ -37,6 +37,8 @@ plasma6-libkscreen-devel
 libqtkeychain-qt6-devel
 libfreerdp3-devel
 libwinpr3-devel
+freerdp3
+xfreerdp3
 libpam0-devel
 libXau-devel
 libsystemd-devel

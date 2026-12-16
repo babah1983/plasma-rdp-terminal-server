@@ -1,0 +1,6 @@
+#%PAM-1.0
+# Direct RDP authenticates only the current non-root account. No PAM session is
+# opened here: the persistent desktop is owned by plasma-rdp-session@.service.
+auth    required pam_succeed_if.so quiet uid ne 0
+auth    substack common-login
+account include common-login

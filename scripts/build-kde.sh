@@ -15,6 +15,8 @@ if [[ -n ${PLASMA_RDP_LIBEXECDIR:-} ]]; then
     libexecdir=$PLASMA_RDP_LIBEXECDIR
 elif command -v dpkg-architecture >/dev/null 2>&1; then
     libexecdir="lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libexec"
+elif [[ ${PLASMA_RDP_DIRECT_SESSION:-0} == 1 ]]; then
+    libexecdir=libexec # Unused: the direct-session profile does not build PLM.
 else
     echo 'Set PLASMA_RDP_LIBEXECDIR to the distro Plasma Login Manager helper directory.' >&2
     exit 2
@@ -26,18 +28,20 @@ cmake -S "$sources/krdp-6.7.4" -B "$sources/krdp-6.7.4/build" \
 cmake --build "$sources/krdp-6.7.4/build" --target krdpserver --parallel "$jobs"
 
 # Greeter uses NLA/routing and button-position fixes, without user-session resize.
-cmake -S "$sources/krdp-greeter-6.7.4" -B "$sources/krdp-greeter-6.7.4/build" \
-    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_SKIP_RPATH=ON \
-    -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF -DBUILD_PLASMA_SESSION=ON
-cmake --build "$sources/krdp-greeter-6.7.4/build" --target krdpserver --parallel "$jobs"
+if [[ ${PLASMA_RDP_DIRECT_SESSION:-0} != 1 ]]; then
+    cmake -S "$sources/krdp-greeter-6.7.4" -B "$sources/krdp-greeter-6.7.4/build" \
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_SKIP_RPATH=ON \
+        -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF -DBUILD_PLASMA_SESSION=ON
+    cmake --build "$sources/krdp-greeter-6.7.4/build" --target krdpserver --parallel "$jobs"
 
-cmake -S "$sources/plasma-login-manager-6.7.4" -B "$sources/plasma-login-manager-6.7.4/build" \
-    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_SKIP_RPATH=ON -DBUILD_TESTING=OFF \
-    -DDBUS_CONFIG_FILENAME=plasmalogin_org.freedesktop.DisplayManager.conf \
-    -DINSTALL_PAM_CONFIGURATION="$install_pam_configuration" \
-    -DPAM_OS_CONFIGURATION="$pam_configuration" -DSESSION_COMMAND="$session_command" \
-    -DKDE_INSTALL_LIBEXECDIR="$libexecdir"
-cmake --build "$sources/plasma-login-manager-6.7.4/build" --target plasmalogin --parallel "$jobs"
+    cmake -S "$sources/plasma-login-manager-6.7.4" -B "$sources/plasma-login-manager-6.7.4/build" \
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_SKIP_RPATH=ON -DBUILD_TESTING=OFF \
+        -DDBUS_CONFIG_FILENAME=plasmalogin_org.freedesktop.DisplayManager.conf \
+        -DINSTALL_PAM_CONFIGURATION="$install_pam_configuration" \
+        -DPAM_OS_CONFIGURATION="$pam_configuration" -DSESSION_COMMAND="$session_command" \
+        -DKDE_INSTALL_LIBEXECDIR="$libexecdir"
+    cmake --build "$sources/plasma-login-manager-6.7.4/build" --target plasmalogin --parallel "$jobs"
+fi
 
 cmake -S "$sources/kpipewire-6.7.4" -B "$sources/kpipewire-6.7.4/build" \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_SKIP_RPATH=ON -DBUILD_TESTING=OFF

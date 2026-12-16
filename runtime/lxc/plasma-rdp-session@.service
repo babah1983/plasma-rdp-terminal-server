@@ -1,0 +1,15 @@
+[Unit]
+Description=Persistent headless Plasma session for %i
+After=systemd-user-sessions.service systemd-tmpfiles-setup.service dbus.service
+Requires=systemd-user-sessions.service
+
+[Service]
+User=%i
+PAMName=login
+WorkingDirectory=~
+ExecStart=/usr/local/libexec/plasma-rdp-direct-session
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

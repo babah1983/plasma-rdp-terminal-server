@@ -1,0 +1,3 @@
+# Without a display manager, prepare Xwayland/ICE socket directories at boot.
+d /tmp/.X11-unix 1777 root root -
+d /tmp/.ICE-unix 1777 root root -
